@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>La Casa en Silencio — Alex</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#05060a;color:#eee8df;font-family:Georgia,serif}canvas{display:block;width:100%;height:100%;outline:none}
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 2px 9px #000}#top{position:absolute;top:16px;left:20px;right:20px;display:flex;justify-content:space-between;font:11px Arial;letter-spacing:2px;color:#d7cec2}
+#objective{position:absolute;top:13%;left:50%;transform:translateX(-50%);max-width:85%;text-align:center;font-size:18px;line-height:1.5;opacity:0;transition:opacity .4s}
+#dot{position:absolute;left:50%;top:50%;width:7px;height:7px;border:1px solid #fff;border-radius:50%;background:#fff9;box-shadow:0 0 12px #fff;transform:translate(-50%,-50%)}
+#lampStatus{position:absolute;right:20px;bottom:20px;padding:9px 12px;background:#08090dcc;border:1px solid #ffffff2b;font:11px Arial;letter-spacing:1px;color:#e9d9bd}
+#lampStatus.off{color:#999}
+#stamina{position:absolute;left:20px;bottom:22px;width:190px;font:10px Arial;letter-spacing:1.5px;color:#ddd}
+#staminaTrack{height:6px;margin-top:7px;background:#ffffff30;border:1px solid #ffffff40;border-radius:8px;overflow:hidden}
+#staminaFill{height:100%;width:100%;background:linear-gradient(90deg,#b78b67,#e4c39a);transition:width .12s}
+#progress{position:absolute;top:48px;left:20px;font:10px Arial;letter-spacing:1.5px;color:#c9b9aa}
+#sprintBtn{display:none;position:absolute;right:22px;bottom:145px;width:64px;height:52px;border-radius:28px;padding:0;font:10px Arial;letter-spacing:1px;pointer-events:auto;background:#292525cc;border-color:#c5a28c}
+@media(max-width:700px){#stamina{left:12px;bottom:154px;width:118px}#progress{left:12px;top:35px;font-size:9px}#sprintBtn{display:block}}
+
+#prompt{position:absolute;bottom:16%;left:50%;transform:translateX(-50%);background:#08090dcc;border:1px solid #ffffff25;padding:10px 16px;font:12px Arial;letter-spacing:1px;opacity:0}
+#message{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);width:min(720px,88%);text-align:center;font-size:clamp(16px,2.1vw,21px);line-height:1.5;opacity:0;transition:opacity .3s}
+#vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 32%,#000b 100%)}
+.overlay{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at 50% 35%,#302a2a,#101116 58%,#030407)}
+.panel{width:min(700px,96vw);padding:clamp(24px,5vw,48px);border:1px solid #b99a884d;background:linear-gradient(145deg,#17171cee,#090a0eee);box-shadow:0 28px 100px #000}
+.kicker{font:11px Arial;letter-spacing:4px;color:#c18b7e;text-transform:uppercase}h1{font-size:clamp(42px,8vw,78px);line-height:.9;letter-spacing:-2px;font-weight:normal;margin:18px 0}
+p{font-size:18px;line-height:1.6;color:#d0c7be}button{pointer-events:auto;background:#63383b;border:1px solid #c38b80;color:#fff0e6;padding:14px 22px;margin:12px 10px 0 0;font:12px Arial;letter-spacing:2px;cursor:pointer}button:hover{background:#81484a}button.secondary{background:transparent;border-color:#777}
+.note{font:12px/1.6 Arial;color:#aaa;margin-top:20px}
+#dialog{position:fixed;inset:0;z-index:6;background:#000b;display:none;align-items:center;justify-content:center;padding:20px}
+#dialog .panel{max-width:650px}#speaker{font:11px Arial;letter-spacing:3px;color:#c18b7e}
+#mobile{display:none;position:fixed;inset:0;z-index:4;pointer-events:none}
+.menu-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+.menu-copy{min-width:0}
+.menu-side{border-left:1px solid #b99a8840;padding-left:20px}
+.warning{background:linear-gradient(135deg,#302326,#171519);border:1px solid #a76d654d;padding:14px 16px;margin-top:18px}
+.warning strong{display:block;font:11px Arial;letter-spacing:2px;color:#e0a18e;margin-bottom:7px}
+.warning p{font:13px/1.5 Arial;color:#cfc2bb;margin:0}
+.access-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:15px;padding:12px 14px;background:#ffffff09;border:1px solid #ffffff20}
+.access-row label{font:13px/1.4 Arial;color:#e2d8d0}
+.switch{position:relative;width:48px;height:26px;flex:0 0 auto}
+.switch input{opacity:0;width:0;height:0}
+.switch span{position:absolute;inset:0;border-radius:20px;background:#555;transition:.2s;cursor:pointer}
+.switch span:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;border-radius:50%;background:#fff;transition:.2s}
+.switch input:checked+span{background:#8b625b}
+.switch input:checked+span:before{transform:translateX(22px)}
+.menu-title{color:#f3e9df;text-shadow:0 5px 35px #d19a7b30}
+.menu-rule{height:1px;background:linear-gradient(90deg,#bd8b75aa,transparent);margin:18px 0}
+.menu-meta{font:10px Arial;letter-spacing:2px;color:#b9a69a}
+@media(max-width:700px){.menu-grid{grid-template-columns:1fr;gap:8px}.menu-side{border-left:0;border-top:1px solid #b99a8840;padding:12px 0 0}.panel{max-height:92vh;overflow:auto}}
+
+#stick{position:absolute;left:20px;bottom:22px;width:118px;height:118px;border:1px solid #fff5;border-radius:50%;background:#0006;pointer-events:auto;touch-action:none}
+#nub{position:absolute;left:36px;top:36px;width:44px;height:44px;border-radius:50%;background:#ddd9;border:1px solid #fff9}
+#use{position:absolute;right:22px;bottom:68px;width:64px;height:64px;border-radius:50%;padding:0;pointer-events:auto}
+#flash{position:fixed;inset:0;z-index:7;background:#eee;opacity:0;pointer-events:none}
+@media(max-width:700px){#mobile{display:block}#top{top:10px;left:12px;right:12px;font-size:9px}#objective{top:11%;font-size:15px}#prompt{bottom:25%}#message{bottom:23%}}
+</style></head><body>
+<canvas id="world"></canvas>
+<div id="hud"><div id="top"><span>LA CASA EN SILENCIO</span><span id="clock">NOCHE 1 · 8:43 PM</span></div><div id="objective"></div><div id="progress">RECUERDOS: 0 / 5</div><div id="stamina"><span id="staminaLabel">RESISTENCIA</span><div id="staminaTrack"><div id="staminaFill"></div></div></div><div id="dot"></div><div id="prompt"></div><div id="message"></div><div id="lampStatus" class="off">LINTERNA [F] · APAGADA</div><div id="vignette"></div></div>
+<div id="mobile"><div id="stick"><div id="nub"></div></div><button id="use">E</button><button id="sprintBtn">CORRER</button></div><div id="flash"></div>
+<div class="overlay" id="menu"><div class="panel"><div class="menu-grid"><div class="menu-copy"><div class="kicker">Una experiencia narrativa · Terror psicológico 3D</div><div class="menu-meta">ARCHIVO 08:43 PM &nbsp; / &nbsp; NOCHE 01</div><h1 class="menu-title">LA CASA<br>EN SILENCIO</h1><div class="menu-rule"></div><p>Eres Alex. Son las 8:43 de la noche. Franco y Amnoris vuelven a discutir, y la casa parece guardar cada palabra.</p><p style="font-size:15px">Explora las habitaciones, encuentra cinco recuerdos y descubre una verdad que Alex necesita escuchar.</p><button id="start">Entrar en la casa</button><button class="secondary" id="controls">Controles</button><div class="note">WASD: caminar · SHIFT: correr (consume resistencia) · Ratón bloqueado: mirar · E: interactuar · F: linterna.<br>En móvil: joystick para caminar y desliza para mirar.</div></div><aside class="menu-side"><div class="kicker">Antes de comenzar</div><div class="warning"><strong>ADVERTENCIAS DE CONTENIDO</strong><p>Esta historia ficticia incluye discusiones familiares, tensión emocional, ambientes oscuros, sonidos repentinos y sustos breves. No contiene violencia gráfica.</p></div><div class="warning"><strong>CUIDADO Y ACCESIBILIDAD</strong><p>Si algo te incomoda, pausa o sal del juego. Puedes activar el modo de sensibilidad visual reducida antes de empezar.</p></div><div class="access-row"><label for="safeMode"><b>Modo sin destellos</b><br><span style="color:#aaa;font-size:11px">Reduce flashes, sacudidas y efectos repentinos.</span></label><label class="switch"><input id="safeMode" type="checkbox" checked><span></span></label></div><div class="note">Recomendación: juega con el brillo cómodo y volumen moderado. Duración estimada: 10–12 minutos.</div></aside></div></div></div>
+<div class="overlay" id="help" style="display:none"><div class="panel"><div class="kicker">Controles</div><h1 style="font-size:48px">MIRA A TU<br>ALREDEDOR</h1><p>En computadora, al entrar se bloquea el ratón y el cursor se oculta: mueve el ratón para mirar; el punto del centro indica hacia dónde mira la cámara. Pulsa ESC para liberar el ratón. Si el navegador no permite bloquearlo, mantén clic izquierdo y arrastra. Usa WASD para caminar, SHIFT para correr (la resistencia se recupera al descansar), E para interactuar y F para la linterna.<br><br>En móvil, mueve el joystick izquierdo, desliza el lado derecho para girar suavemente y toca el indicador de linterna para encenderla o apagarla.</p><button id="back">Volver</button></div></div>
+<div id="dialog"><div class="panel"><div id="speaker">ALEX</div><p id="line"></p><button id="next">Continuar</button></div></div>
+<script>
+(()=> {
+const canvas=document.querySelector('#world'),gl=canvas.getContext('webgl',{antialias:true,alpha:false});
+const $=id=>document.getElementById(id);
+if(!gl){$('menu').innerHTML='<div class="panel"><h1>No se pudo iniciar 3D</h1><p>Este navegador no tiene WebGL activado. Prueba Chrome actualizado.</p></div>';return}
+const vs=`attribute vec3 aPos;attribute vec3 aNor;attribute vec3 aCol;attribute float aGlow;uniform mat4 uVP;uniform mat4 uModel;varying vec3 vCol;varying vec3 vNor;varying vec3 vWorld;varying float vGlow;void main(){vec4 w=uModel*vec4(aPos,1.);vWorld=w.xyz;vNor=mat3(uModel)*aNor;vCol=aCol;vGlow=aGlow;gl_Position=uVP*w;}`;
+const fs=`precision mediump float;varying vec3 vCol;varying vec3 vNor;varying vec3 vWorld;varying float vGlow;uniform vec3 uCam;uniform vec3 uForward;uniform float uTime;uniform float uFlashOn;void main(){vec3 n=normalize(vNor);float sun=max(dot(n,normalize(vec3(-.4,.9,.25))),0.);vec3 toFrag=vWorld-uCam;float d=length(toFrag);vec3 ray=normalize(toFrag);float cone= smoothstep(.82,.94,dot(ray,normalize(uForward)));float beam=cone*max(dot(n,-ray),0.0)/(1.0+d*d*.075)*uFlashOn;float lamp1=1.0/(1.0+dot(vWorld-vec3(3.0,2.3,3.0),vWorld-vec3(3.0,2.3,3.0))*.24);float lamp2=1.0/(1.0+dot(vWorld-vec3(15.0,2.4,3.0),vWorld-vec3(15.0,2.4,3.0))*.22);float lamp3=1.0/(1.0+dot(vWorld-vec3(3.0,2.3,15.0),vWorld-vec3(3.0,2.3,15.0))*.25);float flick=.92+.08*sin(uTime*7.0);float light=.13+sun*.12+(lamp1*.62+lamp2*.55+lamp3*.55)*flick+beam*2.8;vec3 col=vCol*light+vCol*vGlow;float fog=clamp((d-8.0)/23.0,0.0,.78);col=mix(col,vec3(.025,.028,.04),fog);gl_FragColor=vec4(col,1.);}`;
+function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s}
+let prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);gl.useProgram(prog);
+const loc={pos:gl.getAttribLocation(prog,'aPos'),nor:gl.getAttribLocation(prog,'aNor'),col:gl.getAttribLocation(prog,'aCol'),glow:gl.getAttribLocation(prog,'aGlow'),vp:gl.getUniformLocation(prog,'uVP'),model:gl.getUniformLocation(prog,'uModel'),cam:gl.getUniformLocation(prog,'uCam'),time:gl.getUniformLocation(prog,'uTime'),forward:gl.getUniformLocation(prog,'uForward'),flashOn:gl.getUniformLocation(prog,'uFlashOn')};
+let vertices=[],normals=[],colors=[],glows=[],draws=[];
+function cube(x,y,z,sx,sy,sz,color,glow=0){
+ const faces=[[[0,0,1],[-.5,-.5,.5],[.5,-.5,.5],[.5,.5,.5],[-.5,.5,.5]],[[0,0,-1],[.5,-.5,-.5],[-.5,-.5,-.5],[-.5,.5,-.5],[.5,.5,-.5]],[[1,0,0],[.5,-.5,.5],[.5,-.5,-.5],[.5,.5,-.5],[.5,.5,.5]],[[-1,0,0],[-.5,-.5,-.5],[-.5,-.5,.5],[-.5,.5,.5],[-.5,.5,-.5]],[[0,1,0],[-.5,.5,.5],[.5,.5,.5],[.5,.5,-.5],[-.5,.5,-.5]],[[0,-1,0],[-.5,-.5,-.5],[.5,-.5,-.5],[.5,-.5,.5],[-.5,-.5,.5]]];
+ const base=vertices.length/3;
+ for(const f of faces){let ids=[1,2,3,1,3,4];for(let k of ids){let p=f[k];vertices.push(x+p[0]*sx,y+p[1]*sy,z+p[2]*sz);normals.push(...f[0]);colors.push(...color);glows.push(glow)}}
+ draws.push({start:base,count:36});
+}
+function room(){
+ // timber floor with individual boards
+ cube(9,-.18,9,18,.35,18,[.20,.16,.15]);
+ for(let z=.5;z<18;z+=.72)for(let x=.5;x<18;x+=2.3)cube(x,.005,z,2.24,.025,.66,[.28+Math.random()*.035,.21,.18]);
+ // perimeter walls segmented for doors, wall top and ceiling
+ cube(9,2.0,.05,18,4,.18,[.22,.20,.22]);cube(9,2,17.95,18,4,.18,[.20,.18,.2]);
+ cube(.05,2,9,.18,4,18,[.19,.18,.21]);cube(17.95,2,9,.18,4,18,[.19,.18,.21]);
+ cube(9,4.08,9,18,.16,18,[.09,.095,.12]);
+ // partitions leaving openings
+ cube(5.9,2,3.5,.16,4,5.8,[.24,.21,.22]);cube(5.9,2,13.9,.16,4,5.8,[.24,.21,.22]);
+ cube(12.1,2,3.5,.16,4,5.8,[.23,.2,.21]);cube(12.1,2,13.9,.16,4,5.8,[.23,.2,.21]);
+ cube(9,2,5.9,5.9,4,.16,[.22,.2,.22]);cube(9,2,12.1,5.9,4,.16,[.22,.2,.22]);
+ // baseboards and wall trim
+ for(let z of [.2,17.8])cube(9,.18,z,17.5,.22,.1,[.12,.095,.09]);
+ for(let x of [.2,17.8])cube(x,.18,9,.1,.22,17.5,[.12,.095,.09]);
+ // kitchen cabinets / counter
+ cube(2.0,.75,2.0,3.0,1.3,.75,[.35,.29,.24]);cube(2,.95,1.58,3.05,.12,.85,[.55,.52,.46]);cube(2,1.55,2.25,2.8,.12,.22,[.16,.15,.16]);
+ for(let x=.8;x<3.5;x+=.9)cube(x,.72,1.59,.025,.55,.02,[.12,.1,.09]);
+ // dining room table and chairs
+ cube(15, .85,2.1,3.4,.18,1.8,[.34,.22,.16]);for(let x of [13.7,16.3])for(let z of [1.1,3.1]){cube(x,.42,z,.16,.85,.16,[.22,.14,.11]);cube(x,.88,z,.8,.13,.7,[.28,.18,.14])}
+ // living room couch, arms, pillows, coffee table, rug
+ cube(9,.55,2.5,4.0,.9,1.15,[.25,.12,.14]);cube(9,1.05,3.0,4.0,.95,.3,[.30,.16,.18]);cube(7.05,.75,2.5,.3,1.1,1.25,[.3,.16,.18]);cube(10.95,.75,2.5,.3,1.1,1.25,[.3,.16,.18]);
+ for(let x of [8,9,10])cube(x,1.18,2.48,.72,.16,.65,[.46,.32,.29]);
+ cube(9,.12,5.0,4.8,.08,2.5,[.20,.16,.16]);cube(9,.42,5.0,2.3,.65,1.0,[.31,.22,.17]);
+ // bedroom beds
+ cube(2,.45,15,3.5,.65,2.6,[.28,.22,.19]);cube(2,.84,14.4,3.4,.18,1.3,[.62,.56,.5]);cube(.9,1.0,13.85,1,.22,.55,[.75,.68,.59]);cube(3.0,1.0,13.85,1,.22,.55,[.75,.68,.59]);
+ // parent's room bed
+ cube(15,.48,15,4,.7,2.8,[.20,.15,.17]);cube(15,.9,14.35,3.9,.2,1.4,[.40,.27,.29]);
+ // doors, frames, wall art
+ cube(9,1.35,17.78,2.0,2.7,.12,[.25,.16,.13],.02);cube(9.8,1.35,17.68,.07,.07,.05,[.8,.57,.27],.35);
+ cube(4.0,2.55,.17,1.2,.85,.08,[.10,.08,.08]);cube(4,2.55,.11,1.0,.65,.04,[.43,.31,.26]);
+ cube(14,2.55,17.78,1.4,.9,.08,[.12,.09,.09]);cube(14,2.55,17.72,1.2,.7,.03,[.35,.29,.27]);
+ // hanging lamps with glowing shades
+ for(let [x,z] of [[3,3],[15,3],[3,15],[15,15],[9,9]]){cube(x,3.7,z,.08,1.0,.08,[.12,.11,.12]);cube(x,3.15,z,.55,.18,.55,[.65,.42,.25],.45);cube(x,3.02,z,.35,.06,.35,[.95,.62,.34],.9)}
+ // scattered boxes, plant pots
+ cube(5.1,.4,2.4,.55,.7,.55,[.18,.13,.1]);cube(5.1,.8,2.4,.58,.08,.58,[.31,.22,.15]);
+ cube(13,.45,15.8,.65,.8,.65,[.16,.13,.11]);for(let a=0;a<5;a++)cube(13+Math.sin(a*1.2)*.35,1.1+Math.random()*.3,15.8+Math.cos(a*1.2)*.3,.16,.7,.16,[.12,.24,.15]);
+}
+room();
+// Cinco recuerdos visibles como pequeños objetos luminosos en el escenario.
+cube(3.3,1.18,3.2,.24,.24,.24,[.95,.48,.28],1.35);
+cube(15,1.18,3,.25,.25,.25,[.9,.68,.42],1.25);
+cube(2.5,1.18,15,.24,.24,.24,[.85,.38,.32],1.3);
+cube(15,1.18,15,.24,.24,.24,[.65,.72,.9],1.3);
+cube(9,1.18,9,.24,.24,.24,[.95,.55,.3],1.35);
+const data=new Float32Array(vertices.length+normals.length+colors.length+glows.length);
+const buffers=[vertices,normals,colors,glows].map(arr=>{let b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);return b});
+function attr(buffer,loc,size){gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,size,gl.FLOAT,false,0,0)}
+attr(buffers[0],loc.pos,3);attr(buffers[1],loc.nor,3);attr(buffers[2],loc.col,3);attr(buffers[3],loc.glow,1);
+const ident=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);gl.uniformMatrix4fv(loc.model,false,ident);
+function perspective(fov,aspect,near,far){let f=1/Math.tan(fov/2),nf=1/(near-far);return new Float32Array([f/aspect,0,0,0,0,f,0,0,0,0,(far+near)*nf,-1,0,0,2*far*near*nf,0])}
+function view(pos,yaw,pitch){let fx=Math.cos(yaw)*Math.cos(pitch),fy=Math.sin(pitch),fz=Math.sin(yaw)*Math.cos(pitch);let zx=-fx,zy=-fy,zz=-fz;let xx=zz,xy=0,xz=-zx;let ll=Math.hypot(xx,xz)||1;xx/=ll;xz/=ll;let yx=zy*xz-zz*xy,yy=zz*xx-zx*xz,yz=zx*xy-zy*xx;let m=new Float32Array(16);m[0]=xx;m[1]=yx;m[2]=zx;m[3]=0;m[4]=xy;m[5]=yy;m[6]=zy;m[7]=0;m[8]=xz;m[9]=yz;m[10]=zz;m[11]=0;m[12]=-(xx*pos[0]+xy*pos[1]+xz*pos[2]);m[13]=-(yx*pos[0]+yy*pos[1]+yz*pos[2]);m[14]=-(zx*pos[0]+zy*pos[1]+zz*pos[2]);m[15]=1;return m}
+function mul(a,b){let o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o}
+let pos=[9,1.65,8],yaw=-Math.PI/2,pitch=0,yawTarget=-Math.PI/2,pitchTarget=0,keys={},locked=false,started=false,last=0,elapsed=0,found=0,phase=0,scareTime=0,joy={x:0,y:0},drag=null,dialogs=[],after=null;
+let reducedVisuals=true;
+let flashlightOn=true;
+let stamina=100, sprintTouch=false, audioCtx=null, stepDistance=0, wasMoving=false;
+function footstep(running){if(!audioCtx)return;try{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.setValueAtTime(running?78:62,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(38,audioCtx.currentTime+.09);g.gain.setValueAtTime(running?.045:.028,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.11);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.12)}catch(e){}}
+function updateStaminaUI(){ $('staminaFill').style.width=stamina.toFixed(0)+'%';$('staminaLabel').textContent=stamina<22?'RESISTENCIA BAJA':'RESISTENCIA';$('staminaFill').style.background=stamina<22?'#b76f68':'linear-gradient(90deg,#b78b67,#e4c39a)'}
+$('sprintBtn').addEventListener('pointerdown',e=>{e.preventDefault();sprintTouch=true});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>$('sprintBtn').addEventListener(ev,()=>sprintTouch=false));
+function updateLampUI(){$('lampStatus').textContent='LINTERNA [F] · '+(flashlightOn?'ENCENDIDA':'APAGADA');$('lampStatus').classList.toggle('off',!flashlightOn)}
+updateLampUI();
+$('safeMode').addEventListener('change',e=>{reducedVisuals=e.target.checked;showMessage(reducedVisuals?'Modo sin destellos activado.':'Modo sin destellos desactivado.',2200)});
+const items=[{p:[3.3,1,3.2],name:'Dibujo doblado',text:'Alex dibujó una casa con tres ventanas. En el papel, todos están dentro… pero nadie se mira.'},{p:[15,1,3],name:'Fotografía familiar',text:'Alex, Franco y Amnoris en un día tranquilo. La foto no arregla nada, pero recuerda que también hubo momentos buenos.'},{p:[2.5,1,15],name:'Una taza',text:'La taza favorita de Amnoris. Una nota debajo dice: «No fue tu culpa. Los adultos deben resolver sus problemas».'},{p:[15,1,15],name:'Reloj detenido',text:'Las 8:43. Alex piensa que el tiempo se queda quieto cuando escucha discutir a sus padres.'},{p:[9,1,9],name:'Una carta',text:'«Alex: no tienes que elegir un lado. No es tu trabajo mantener la paz de esta casa».'}];
+function showMessage(t,ms=3500){$('message').textContent=t;$('message').style.opacity=1;clearTimeout(showMessage.t);showMessage.t=setTimeout(()=>$('message').style.opacity=0,ms)}
+function setObjective(){ $('progress').textContent='RECUERDOS: '+found+' / 5';$('objective').textContent=found<5?'Encuentra los recuerdos escondidos ('+found+'/5). Explora cada habitación.':phase===1?'Vuelve al centro de la casa.':'La puerta principal está al fondo del pasillo.';$('objective').style.opacity=1}
+function say(who,lines,cb){dialogs=lines.map(text=>({who,text}));after=cb||null;nextLine()}
+function nextLine(){if(!dialogs.length){$('dialog').style.display='none';let cb=after;after=null;if(cb)cb();return}let d=dialogs.shift();$('speaker').textContent=d.who;$('line').textContent=d.text;$('dialog').style.display='flex'}
+$('next').onclick=nextLine;
+function interact(){if(!started||$('dialog').style.display==='flex')return;let near=null,dist=1.9;for(let it of items){if(it.got)continue;let dx=it.p[0]-pos[0],dz=it.p[2]-pos[2],d=Math.hypot(dx,dz);let facing=(dx*Math.cos(yaw)+dz*Math.sin(yaw))/(d||1);if(d<dist&&facing>-.05){dist=d;near=it}}if(near){near.got=true;found++;if(found===5)phase=1;showMessage(near.name+' · recuerdo encontrado',1800);say('ALEX',[near.text],()=>{setObjective();if(found===2||found===4)scare()});return}if(found===5&&phase===1&&Math.hypot(pos[0]-9,pos[2]-9)<3){phase=2;setObjective();say('ALEX',['No puedo hacer que dejen de discutir.','Pero puedo pedir ayuda y encontrar un lugar tranquilo para hablar.','No es mi culpa. No tengo que solucionar los problemas de los adultos.'],()=>showMessage('La cerradura de la puerta principal hace clic.',3500))}}
+function scare(){if(performance.now()-scareTime<12000)return;scareTime=performance.now();if(!reducedVisuals){$('flash').style.opacity=.12;setTimeout(()=>$('flash').style.opacity=0,90);yawTarget+=Math.PI*.35;}showMessage('Un golpe seco resuena detrás de ti…',2400)}
+function start(){if(!gl)return;try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume()}catch(e){}reducedVisuals=$('safeMode').checked;$('menu').style.display='none';started=true;last=performance.now();if(innerWidth>700&&canvas.requestPointerLock){try{const lockResult=canvas.requestPointerLock();if(lockResult&&typeof lockResult.catch==='function')lockResult.catch(()=>{locked=false;showMessage('No se pudo bloquear el ratón. Mantén clic izquierdo y arrastra para mirar.',3500)})}catch(err){locked=false}}setObjective();showMessage('Franco y Amnoris están discutiendo en otra habitación. Alex quiere que esta noche termine.',5000);say('ALEX',['Son las 8:43. Otra vez están discutiendo.','Voy a buscar mis cosas… quizá encuentre algo que me ayude a entender lo que siento.']);requestAnimationFrame(loop)}
+$('start').onclick=start;$('controls').onclick=()=>{$('menu').style.display='none';$('help').style.display='flex'};$('back').onclick=()=>{$('help').style.display='none';$('menu').style.display='flex'};
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key.toLowerCase()==='e')interact();if(e.key.toLowerCase()==='f'){flashlightOn=!flashlightOn;updateLampUI()}});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+canvas.addEventListener('click',()=>{if(innerWidth>700 && !locked && canvas.requestPointerLock) { try { canvas.requestPointerLock(); } catch(e) {} }});
+document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===canvas;if(locked)mouseDrag=false;});
+let mouseDrag=false, lastMouseX=0, lastMouseY=0;
+const lookSensitivity=0.0030;
+function applyLook(dx,dy,sensitivity){
+  if(Math.abs(dx)<.15)dx=0;
+  if(Math.abs(dy)<.15)dy=0;
+  yawTarget-=dx*sensitivity;
+  pitchTarget=Math.max(-1.18,Math.min(1.18,pitchTarget-dy*sensitivity*.82));
+}
+canvas.addEventListener('pointerdown',e=>{
+  if(innerWidth>700 && e.button===0 && !locked){
+    mouseDrag=true; lastMouseX=e.clientX; lastMouseY=e.clientY;
+    try{canvas.setPointerCapture(e.pointerId)}catch(err){}
+  }
+});
+canvas.addEventListener('pointermove',e=>{
+  if(locked){applyLook(e.movementX,e.movementY,lookSensitivity);}
+  else if(mouseDrag && innerWidth>700){
+    applyLook(e.clientX-lastMouseX,e.clientY-lastMouseY,lookSensitivity);
+    lastMouseX=e.clientX; lastMouseY=e.clientY;
+  }
+});
+function stopMouseDrag(){mouseDrag=false}
+canvas.addEventListener('pointerup',stopMouseDrag);
+canvas.addEventListener('pointercancel',stopMouseDrag);
+canvas.addEventListener('lostpointercapture',stopMouseDrag);
+canvas.addEventListener('pointerup',stopMouseDrag);
+canvas.addEventListener('pointercancel',stopMouseDrag);
+canvas.addEventListener('lostpointercapture',stopMouseDrag);
+$('use').onclick=interact;
+$('lampStatus').style.pointerEvents='auto';
+$('lampStatus').style.cursor='pointer';
+$('lampStatus').addEventListener('click',()=>{flashlightOn=!flashlightOn;updateLampUI()});
+let stick=$('stick'),nub=$('nub'),sid=null;
+stick.addEventListener('pointerdown',e=>{sid=e.pointerId;stick.setPointerCapture(sid);joyMove(e)});stick.addEventListener('pointermove',e=>{if(e.pointerId===sid)joyMove(e)});function joyMove(e){let r=stick.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,l=Math.hypot(dx,dy),s=Math.min(1,48/(l||1));joy={x:dx/48*s,y:dy/48*s};nub.style.transform=`translate(${joy.x*36}px,${joy.y*36}px)`}function endJoy(){sid=null;joy={x:0,y:0};nub.style.transform=''}stick.addEventListener('pointerup',endJoy);stick.addEventListener('pointercancel',endJoy);
+addEventListener('pointerdown',e=>{if(innerWidth<=700&&!stick.contains(e.target)&&e.target!==$('use'))drag={x:e.clientX,y:e.clientY}});addEventListener('pointermove',e=>{if(drag){applyLook((e.clientX-drag.x)*2,(e.clientY-drag.y)*1.35,.0030);drag={x:e.clientX,y:e.clientY}}});addEventListener('pointerup',()=>drag=null);
+function blocked(x,z){if(x<.7||x>17.3||z<.7||z>17.3)return true;const walls=[{x:5.9,z:3.5,hx:.22,hz:2.9},{x:5.9,z:13.9,hx:.22,hz:2.9},{x:12.1,z:3.5,hx:.22,hz:2.9},{x:12.1,z:13.9,hx:.22,hz:2.9},{x:9,z:5.9,hx:2.95,hz:.22},{x:9,z:12.1,hx:2.95,hz:.22}];return walls.some(w=>Math.abs(x-w.x)<w.hx+.22&&Math.abs(z-w.z)<w.hz+.22)}
+function render(t){let dpr=Math.min(devicePixelRatio||1,1.7),w=Math.floor(innerWidth*dpr),h=Math.floor(innerHeight*dpr);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}gl.enable(gl.DEPTH_TEST);gl.clearColor(.015,.018,.027,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);let vp=mul(perspective(72*Math.PI/180,w/h,.08,55),view(pos,yaw,pitch));gl.uniformMatrix4fv(loc.vp,false,vp);gl.uniform3fv(loc.cam,new Float32Array(pos));gl.uniform1f(loc.time,t);gl.uniform3fv(loc.forward,new Float32Array([Math.cos(yaw)*Math.cos(pitch),Math.sin(pitch),Math.sin(yaw)*Math.cos(pitch)]));gl.uniform1f(loc.flashOn,flashlightOn?1.0:0.0);gl.drawArrays(gl.TRIANGLES,0,vertices.length/3);
+ gl.uniformMatrix4fv(loc.model,false,ident)}
+function loop(now){if(!started)return;let dt=Math.min((now-last)/1000,.05);last=now;elapsed+=dt;let yawDelta=Math.atan2(Math.sin(yawTarget-yaw),Math.cos(yawTarget-yaw));yaw+=yawDelta*Math.min(1,dt*13);pitch+=(pitchTarget-pitch)*Math.min(1,dt*13);let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-joy.y,s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x;let mag=Math.hypot(f,s);if(mag>1){f/=mag;s/=mag}let moving=mag>.08;let wantsRun=(keys.shift||sprintTouch)&&moving&&stamina>1;let speed=wantsRun?4.15:2.5;if(wantsRun)stamina=Math.max(0,stamina-dt*23);else stamina=Math.min(100,stamina+dt*(moving?8:15));updateStaminaUI();let nx=pos[0]+(Math.cos(yaw)*f+Math.cos(yaw+Math.PI/2)*s)*dt*speed,nz=pos[2]+(Math.sin(yaw)*f+Math.sin(yaw+Math.PI/2)*s)*dt*speed;if(!blocked(nx,pos[2]))pos[0]=nx;if(!blocked(pos[0],nz))pos[2]=nz;let moved=Math.hypot(nx-pos[0],nz-pos[2]);if(moving){stepDistance+=dt*(wantsRun?8.2:5.2);if(stepDistance>(wantsRun?.29:.48)){footstep(wantsRun);stepDistance=0}}else stepDistance=0;
+ let near=items.find(it=>!it.got&&Math.hypot(it.p[0]-pos[0],it.p[2]-pos[2])<1.8);$('prompt').style.opacity=near?'1':'0';$('prompt').textContent=near?'[ E ] '+near.name+' · interactúa':'';
+ $('clock').textContent='NOCHE 1 · '+(elapsed<80?'8:43 PM':elapsed<180?'8:44 PM':elapsed<300?'8:45 PM':'8:46 PM');
+ if(elapsed>60&&elapsed<61)showMessage('Desde el comedor: «¡No me estás escuchando!»',3500);if(elapsed>140&&elapsed<141)scare();if(elapsed>250&&elapsed<251)showMessage('Un susurro parece pronunciar tu nombre…',3000);
+ if(found===5&&phase===1&&elapsed>600){phase=2;setObjective();showMessage('La puerta principal está abierta.',3500)}
+ render(elapsed);requestAnimationFrame(loop)}
+function resize(){if(gl)gl.viewport(0,0,canvas.width,canvas.height)}addEventListener('resize',resize);
+})();
+</script></body></html>
