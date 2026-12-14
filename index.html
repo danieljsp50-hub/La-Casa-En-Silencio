@@ -146,7 +146,17 @@ function interact(){if(!started||$('dialog').style.display==='flex')return;let n
 function scare(){if(performance.now()-scareTime<12000)return;scareTime=performance.now();if(!reducedVisuals){$('flash').style.opacity=.12;setTimeout(()=>$('flash').style.opacity=0,90);yawTarget+=Math.PI*.35;}showMessage('Un golpe seco resuena detrás de ti…',2400)}
 function start(){if(!gl)return;try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume()}catch(e){}reducedVisuals=$('safeMode').checked;$('menu').style.display='none';started=true;last=performance.now();if(innerWidth>700&&canvas.requestPointerLock){try{const lockResult=canvas.requestPointerLock();if(lockResult&&typeof lockResult.catch==='function')lockResult.catch(()=>{locked=false;showMessage('No se pudo bloquear el ratón. Mantén clic izquierdo y arrastra para mirar.',3500)})}catch(err){locked=false}}setObjective();showMessage('Franco y Amnoris están discutiendo en otra habitación. Alex quiere que esta noche termine.',5000);say('ALEX',['Son las 8:43. Otra vez están discutiendo.','Voy a buscar mis cosas… quizá encuentre algo que me ayude a entender lo que siento.']);requestAnimationFrame(loop)}
 $('start').onclick=start;$('controls').onclick=()=>{$('menu').style.display='none';$('help').style.display='flex'};$('back').onclick=()=>{$('help').style.display='none';$('menu').style.display='flex'};
-addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key.toLowerCase()==='e')interact();if(e.key.toLowerCase()==='f'){flashlightOn=!flashlightOn;updateLampUI()}});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+addEventListener('keydown',e=>{
+  const key=e.key.toLowerCase();
+  if(key==='enter' && $('dialog').style.display==='flex'){
+    e.preventDefault();
+    if(!e.repeat) nextLine();
+    return;
+  }
+  keys[key]=true;
+  if(key==='e')interact();
+  if(key==='f'){flashlightOn=!flashlightOn;updateLampUI()}
+});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 canvas.addEventListener('click',()=>{if(innerWidth>700 && !locked && canvas.requestPointerLock) { try { canvas.requestPointerLock(); } catch(e) {} }});
 document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===canvas;if(locked)mouseDrag=false;});
 let mouseDrag=false, lastMouseX=0, lastMouseY=0;
