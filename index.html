@@ -49,11 +49,118 @@ p{font-size:18px;line-height:1.6;color:#d0c7be}button{pointer-events:auto;backgr
 #use{position:absolute;right:22px;bottom:68px;width:64px;height:64px;border-radius:50%;padding:0;pointer-events:auto}
 #flash{position:fixed;inset:0;z-index:7;background:#eee;opacity:0;pointer-events:none}
 @media(max-width:700px){#mobile{display:block}#top{top:10px;left:12px;right:12px;font-size:9px}#objective{top:11%;font-size:15px}#prompt{bottom:25%}#message{bottom:23%}}
+
+/* MENÚ CINEMATOGRÁFICO — nueva presentación */
+#menu{
+  overflow:auto;
+  align-items:center;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(122,57,54,.24),transparent 45%),
+    linear-gradient(120deg,rgba(3,4,8,.94),rgba(12,12,17,.96));
+}
+#menu:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.025) 4px);
+}
+#menu .panel{
+  width:min(1120px,97vw);max-height:94vh;overflow:auto;padding:clamp(18px,3vw,34px);
+  border:1px solid rgba(191,143,122,.42);
+  background:linear-gradient(135deg,rgba(22,21,24,.97),rgba(5,7,11,.97));
+  box-shadow:0 35px 120px #000,0 0 70px rgba(123,54,50,.12);
+  position:relative;
+}
+.menu-cinematic{
+  height:clamp(145px,22vw,235px);display:grid;grid-template-columns:1.35fr 1fr 1fr;
+  gap:8px;margin-bottom:22px;overflow:hidden;position:relative;
+}
+.scene{
+  min-width:0;position:relative;overflow:hidden;border:1px solid #d3b4a02a;
+  background:#090b10;isolation:isolate;
+}
+.scene:after{
+  content:"";position:absolute;inset:0;z-index:3;
+  background:linear-gradient(0deg,rgba(2,3,6,.94),transparent 72%),linear-gradient(90deg,rgba(0,0,0,.2),transparent);
+}
+.scene-label{position:absolute;z-index:4;left:13px;bottom:12px;font:9px Arial;letter-spacing:2px;color:#e7d4c6}
+.scene-main{
+  background:
+   radial-gradient(ellipse at 50% 65%,rgba(174,116,81,.22),transparent 30%),
+   linear-gradient(90deg,#07090d 0 15%,#1c1a1a 15% 17%,#08090d 17% 83%,#211c1b 83% 85%,#07090d 85%),
+   linear-gradient(#15171d,#08090c);
+}
+.scene-main:before{
+ content:"";position:absolute;left:39%;top:8%;width:22%;height:82%;
+ border:5px solid #292322;background:linear-gradient(90deg,#0b0d12,#34211d 50%,#090b10);
+ box-shadow:0 0 35px #b77b5033;transform:perspective(300px) rotateY(-8deg);
+}
+.scene-main:after{background:linear-gradient(0deg,#030407 0%,transparent 75%);}
+.scene-hall{
+ background:repeating-linear-gradient(90deg,#080a0f 0 18%,#1d1b1c 19% 20%,#090b10 21% 38%),
+ linear-gradient(#19191d,#050609);
+}
+.scene-hall:before{
+ content:"";position:absolute;left:42%;top:12%;width:17%;height:70%;
+ border:4px solid #3b302c;background:linear-gradient(#16171b,#07080b);
+ box-shadow:0 0 45px #b98a6433,0 0 12px #c18b7e55;
+}
+.scene-room{
+ background:radial-gradient(ellipse at 50% 70%,#6b4630 0 2%,transparent 32%),linear-gradient(180deg,#14151a 0 58%,#211b19 59% 100%);
+}
+.scene-room:before{
+ content:"";position:absolute;left:24%;bottom:18%;width:52%;height:26%;
+ background:#171416;border:2px solid #45332c;border-radius:8px 8px 2px 2px;
+ box-shadow:0 -18px 0 -8px #282022,0 18px 22px #000;
+}
+.scene-room:after{background:linear-gradient(0deg,#030407,transparent 70%),radial-gradient(ellipse at 50% 50%,transparent 20%,#0009 100%);}
+.scene-light{
+ background:radial-gradient(ellipse at 50% 55%,rgba(216,177,122,.28),transparent 27%),linear-gradient(135deg,#11131a,#050609);
+}
+.scene-light:before{
+ content:"";position:absolute;left:50%;top:4%;width:2px;height:115%;
+ background:linear-gradient(transparent,rgba(224,190,145,.7),transparent);
+ transform:rotate(33deg);box-shadow:0 0 35px 17px rgba(202,160,110,.12);
+}
+.scene-light:after{background:linear-gradient(0deg,#030407,transparent 70%);}
+.menu-grid{grid-template-columns:1.1fr .9fr;gap:28px}
+.menu-title{
+ font-size:clamp(48px,7vw,88px);letter-spacing:-3px;line-height:.82;
+ text-shadow:0 4px 30px #c58b7130,0 0 2px #fff;
+}
+.menu-meta{color:#d5aa93}
+.menu-rule{height:1px;background:linear-gradient(90deg,#d4a18b,rgba(212,161,139,0));margin:20px 0}
+#start{
+ background:linear-gradient(110deg,#9a5149,#593237);border:1px solid #d9a08d;
+ box-shadow:0 8px 30px #9a514933;min-width:210px;
+}
+#start:hover{background:linear-gradient(110deg,#b6665b,#754047);transform:translateY(-1px)}
+#controls{border-color:#8e7770;color:#e2d4ca}
+.menu-tagline{font:10px Arial;letter-spacing:3px;color:#d0a18e;margin:0 0 10px}
+.menu-side{border-left-color:#c08e7a40}
+.warning{background:linear-gradient(135deg,#302326dd,#111217);border-color:#a76d6566}
+@media(max-width:700px){
+ #menu{padding:8px}
+ #menu .panel{padding:15px 14px;max-height:96vh}
+ .menu-cinematic{height:125px;gap:5px;margin-bottom:15px}
+ .scene-label{font-size:7px;left:6px;bottom:7px;letter-spacing:1px}
+ .menu-grid{grid-template-columns:1fr;gap:10px}
+ .menu-side{padding:12px 0 0;border-left:0;border-top:1px solid #b99a8840}
+ .menu-title{font-size:clamp(48px,14vw,68px)}
+ .menu-copy p{font-size:15px;line-height:1.45}
+ .warning{margin-top:10px;padding:10px 12px}
+ .warning p{font-size:12px}
+ .note{margin-top:12px}
+}
+
 </style></head><body>
 <canvas id="world"></canvas>
 <div id="hud"><div id="top"><span>LA CASA EN SILENCIO</span><span id="clock">NOCHE 1 · 8:43 PM</span></div><div id="objective"></div><div id="progress">RECUERDOS: 0 / 5</div><div id="stamina"><span id="staminaLabel">RESISTENCIA</span><div id="staminaTrack"><div id="staminaFill"></div></div></div><div id="dot"></div><div id="prompt"></div><div id="message"></div><div id="lampStatus" class="off">LINTERNA [F] · APAGADA</div><div id="vignette"></div></div>
 <div id="mobile"><div id="stick"><div id="nub"></div></div><button id="use">E</button><button id="sprintBtn">CORRER</button></div><div id="flash"></div>
-<div class="overlay" id="menu"><div class="panel"><div class="menu-grid"><div class="menu-copy"><div class="kicker">Una experiencia narrativa · Terror psicológico 3D</div><div class="menu-meta">ARCHIVO 08:43 PM &nbsp; / &nbsp; NOCHE 01</div><h1 class="menu-title">LA CASA<br>EN SILENCIO</h1><div class="menu-rule"></div><p>Eres Alex. Son las 8:43 de la noche. Franco y Amnoris vuelven a discutir, y la casa parece guardar cada palabra.</p><p style="font-size:15px">Explora las habitaciones, encuentra cinco recuerdos y descubre una verdad que Alex necesita escuchar.</p><button id="start">Entrar en la casa</button><button class="secondary" id="controls">Controles</button><div class="note">WASD: caminar · SHIFT: correr (consume resistencia) · Ratón bloqueado: mirar · E: interactuar · F: linterna.<br>En móvil: joystick para caminar y desliza para mirar.</div></div><aside class="menu-side"><div class="kicker">Antes de comenzar</div><div class="warning"><strong>ADVERTENCIAS DE CONTENIDO</strong><p>Esta historia ficticia incluye discusiones familiares, tensión emocional, ambientes oscuros, sonidos repentinos y sustos breves. No contiene violencia gráfica.</p></div><div class="warning"><strong>CUIDADO Y ACCESIBILIDAD</strong><p>Si algo te incomoda, pausa o sal del juego. Puedes activar el modo de sensibilidad visual reducida antes de empezar.</p></div><div class="access-row"><label for="safeMode"><b>Modo sin destellos</b><br><span style="color:#aaa;font-size:11px">Reduce flashes, sacudidas y efectos repentinos.</span></label><label class="switch"><input id="safeMode" type="checkbox" checked><span></span></label></div><div class="note">Recomendación: juega con el brillo cómodo y volumen moderado. Duración estimada: 10–12 minutos.</div></aside></div></div></div>
+<div class="overlay" id="menu"><div class="panel"><div class="menu-cinematic" aria-label="Escenas ilustradas de la casa">
+<div class="scene scene-main"><span class="scene-label">LA CASA · 08:43 PM</span></div>
+<div class="scene scene-hall"><span class="scene-label">EL PASILLO</span></div>
+<div class="scene scene-room"><span class="scene-label">RECUERDOS</span></div>
+</div><div class="menu-tagline">NO TODAS LAS PUERTAS QUIEREN ABRIRSE</div>
+<div class="menu-grid"><div class="menu-copy"><div class="kicker">Una experiencia narrativa · Terror psicológico 3D</div><div class="menu-meta">ARCHIVO 08:43 PM &nbsp; / &nbsp; NOCHE 01</div><h1 class="menu-title">LA CASA<br>EN SILENCIO</h1><div class="menu-rule"></div><p>Eres Alex. Son las 8:43 de la noche. Franco y Amnoris vuelven a discutir, y la casa parece guardar cada palabra.</p><p style="font-size:15px">Explora las habitaciones, encuentra cinco recuerdos y descubre una verdad que Alex necesita escuchar.</p><button id="start">Entrar en la casa</button><button class="secondary" id="controls">Controles</button><div class="note">WASD: caminar · SHIFT: correr (consume resistencia) · Ratón bloqueado: mirar · E: interactuar · F: linterna.<br>En móvil: joystick para caminar y desliza para mirar.</div></div><aside class="menu-side"><div class="kicker">Antes de comenzar</div><div class="warning"><strong>ADVERTENCIAS DE CONTENIDO</strong><p>Esta historia ficticia incluye discusiones familiares, tensión emocional, ambientes oscuros, sonidos repentinos y sustos breves. No contiene violencia gráfica.</p></div><div class="warning"><strong>CUIDADO Y ACCESIBILIDAD</strong><p>Si algo te incomoda, pausa o sal del juego. Puedes activar el modo de sensibilidad visual reducida antes de empezar.</p></div><div class="access-row"><label for="safeMode"><b>Modo sin destellos</b><br><span style="color:#aaa;font-size:11px">Reduce flashes, sacudidas y efectos repentinos.</span></label><label class="switch"><input id="safeMode" type="checkbox" checked><span></span></label></div><div class="note">Recomendación: juega con el brillo cómodo y volumen moderado. Duración estimada: 10–12 minutos.</div></aside></div></div></div>
 <div class="overlay" id="help" style="display:none"><div class="panel"><div class="kicker">Controles</div><h1 style="font-size:48px">MIRA A TU<br>ALREDEDOR</h1><p>En computadora, al entrar se bloquea el ratón y el cursor se oculta: mueve el ratón para mirar; el punto del centro indica hacia dónde mira la cámara. Pulsa ESC para liberar el ratón. Si el navegador no permite bloquearlo, mantén clic izquierdo y arrastra. Usa WASD para caminar, SHIFT para correr (la resistencia se recupera al descansar), E para interactuar y F para la linterna.<br><br>En móvil, mueve el joystick izquierdo, desliza el lado derecho para girar suavemente y toca el indicador de linterna para encenderla o apagarla.</p><button id="back">Volver</button></div></div>
 <div id="dialog"><div class="panel"><div id="speaker">ALEX</div><p id="line"></p><button id="next">Continuar</button></div></div>
 <script>
