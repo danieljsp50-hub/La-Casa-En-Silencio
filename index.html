@@ -151,10 +151,76 @@ p{font-size:18px;line-height:1.6;color:#d0c7be}button{pointer-events:auto;backgr
  .note{margin-top:12px}
 }
 
+
+/* CONTROLES MÓVILES MEJORADOS */
+@media(max-width:700px){
+  html,body,#world{height:100dvh;min-height:100dvh;touch-action:none}
+  #world{touch-action:none}
+  #mobile{display:block;touch-action:none}
+  #stick{
+    left:max(18px,env(safe-area-inset-left));bottom:max(22px,env(safe-area-inset-bottom));
+    width:142px;height:142px;border-radius:50%;background:rgba(12,13,17,.58);
+    border:2px solid rgba(239,218,199,.42);box-shadow:0 5px 24px #0009,inset 0 0 22px #fff1;
+  }
+  #nub{
+    left:43px;top:43px;width:52px;height:52px;border-radius:50%;
+    background:linear-gradient(145deg,#eee4d9dd,#93867ccc);
+    border:2px solid #fff9;box-shadow:0 3px 12px #0008;pointer-events:none;
+  }
+  #use{
+    right:max(20px,env(safe-area-inset-right));bottom:max(28px,env(safe-area-inset-bottom));
+    width:76px;height:76px;border-radius:50%;font-size:13px;font-weight:bold;
+    letter-spacing:1px;background:linear-gradient(145deg,#8b514b,#482b31);
+    border:2px solid #e0b5a0;box-shadow:0 5px 22px #000a;touch-action:none;
+  }
+  #sprintBtn{
+    display:block;right:max(29px,env(safe-area-inset-right));bottom:120px;
+    width:68px;height:58px;border-radius:24px;padding:0;font-size:10px;
+    background:rgba(35,34,35,.9);border:1px solid #d3b29b;touch-action:none;
+  }
+  #flashBtn{
+    display:block;position:absolute;right:max(112px,calc(env(safe-area-inset-right) + 108px));
+    bottom:max(34px,env(safe-area-inset-bottom));width:58px;height:58px;
+    border-radius:50%;padding:0;margin:0;font-size:10px;letter-spacing:.5px;
+    background:rgba(30,31,35,.9);border:1px solid #d8c3a7;touch-action:none;
+  }
+  #stamina{left:18px;bottom:178px;width:142px;font-size:9px}
+  #progress{left:14px;top:44px;font-size:9px}
+  #top{top:max(10px,env(safe-area-inset-top));font-size:8px;letter-spacing:1px}
+  #objective{top:13%;max-width:90%;font-size:14px;padding:8px 12px;background:#05060988;border-radius:10px}
+  #prompt{bottom:29%;max-width:80%;font-size:11px;padding:9px 12px}
+  #message{bottom:25%;width:88%;font-size:16px}
+  #lampStatus{display:none}
+  #dot{width:6px;height:6px}
+  #dialog{padding:12px;align-items:flex-end}
+  #dialog .panel{width:100%;max-width:none;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+  #dialog p{font-size:17px;line-height:1.5}
+  #next{width:100%;min-height:50px;margin:12px 0 0;font-size:13px}
+}
+@media(max-width:390px){
+  #stick{width:126px;height:126px}
+  #nub{left:37px;top:37px;width:48px;height:48px}
+  #stamina{bottom:158px;width:126px}
+  #flashBtn{right:100px;width:54px;height:54px}
+  #sprintBtn{bottom:108px;width:62px;height:54px}
+  #use{width:68px;height:68px}
+}
+@media(orientation:landscape) and (max-width:900px){
+  #stick{width:116px;height:116px;left:16px;bottom:14px}
+  #nub{left:35px;top:35px;width:44px;height:44px}
+  #stamina{left:16px;bottom:138px;width:116px}
+  #use{right:18px;bottom:18px;width:66px;height:66px}
+  #flashBtn{right:94px;bottom:23px;width:54px;height:54px}
+  #sprintBtn{right:22px;bottom:98px;width:60px;height:52px}
+  #prompt{bottom:22%}#message{bottom:16%}
+}
+#flashBtn{display:none}
+@media(max-width:700px){#flashBtn{display:block}}
+
 </style></head><body>
 <canvas id="world"></canvas>
 <div id="hud"><div id="top"><span>LA CASA EN SILENCIO</span><span id="clock">NOCHE 1 · 8:43 PM</span></div><div id="objective"></div><div id="progress">RECUERDOS: 0 / 5</div><div id="stamina"><span id="staminaLabel">RESISTENCIA</span><div id="staminaTrack"><div id="staminaFill"></div></div></div><div id="dot"></div><div id="prompt"></div><div id="message"></div><div id="lampStatus" class="off">LINTERNA [F] · APAGADA</div><div id="vignette"></div></div>
-<div id="mobile"><div id="stick"><div id="nub"></div></div><button id="use">E</button><button id="sprintBtn">CORRER</button></div><div id="flash"></div>
+<div id="mobile"><div id="stick"><div id="nub"></div></div><button id="use" aria-label="Interactuar">E<br><small>USAR</small></button><button id="sprintBtn" aria-label="Mantener para correr">CORRER</button><button id="flashBtn" aria-label="Encender o apagar linterna">LUZ</button></div><div id="flash"></div>
 <div class="overlay" id="menu"><div class="panel"><div class="menu-cinematic" aria-label="Escenas ilustradas de la casa">
 <div class="scene scene-main"><span class="scene-label">LA CASA · 08:43 PM</span></div>
 <div class="scene scene-hall"><span class="scene-label">EL PASILLO</span></div>
@@ -295,12 +361,30 @@ canvas.addEventListener('pointerup',stopMouseDrag);
 canvas.addEventListener('pointercancel',stopMouseDrag);
 canvas.addEventListener('lostpointercapture',stopMouseDrag);
 $('use').onclick=interact;
+$('flashBtn').onclick=()=>{flashlightOn=!flashlightOn;updateLampUI();$('flashBtn').textContent=flashlightOn?'LUZ ON':'LUZ OFF';};
+$('flashBtn').textContent=flashlightOn?'LUZ ON':'LUZ OFF';
 $('lampStatus').style.pointerEvents='auto';
 $('lampStatus').style.cursor='pointer';
 $('lampStatus').addEventListener('click',()=>{flashlightOn=!flashlightOn;updateLampUI()});
 let stick=$('stick'),nub=$('nub'),sid=null;
-stick.addEventListener('pointerdown',e=>{sid=e.pointerId;stick.setPointerCapture(sid);joyMove(e)});stick.addEventListener('pointermove',e=>{if(e.pointerId===sid)joyMove(e)});function joyMove(e){let r=stick.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,l=Math.hypot(dx,dy),s=Math.min(1,48/(l||1));joy={x:dx/48*s,y:dy/48*s};nub.style.transform=`translate(${joy.x*36}px,${joy.y*36}px)`}function endJoy(){sid=null;joy={x:0,y:0};nub.style.transform=''}stick.addEventListener('pointerup',endJoy);stick.addEventListener('pointercancel',endJoy);
-addEventListener('pointerdown',e=>{if(innerWidth<=700&&!stick.contains(e.target)&&e.target!==$('use'))drag={x:e.clientX,y:e.clientY}});addEventListener('pointermove',e=>{if(drag){applyLook((e.clientX-drag.x)*2,(e.clientY-drag.y)*1.35,.0030);drag={x:e.clientX,y:e.clientY}}});addEventListener('pointerup',()=>drag=null);
+stick.addEventListener('pointerdown',e=>{sid=e.pointerId;stick.setPointerCapture(sid);joyMove(e)});stick.addEventListener('pointermove',e=>{if(e.pointerId===sid)joyMove(e)});function joyMove(e){let r=stick.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,l=Math.hypot(dx,dy),s=Math.min(1,58/(l||1));joy={x:dx/58*s,y:dy/58*s};nub.style.transform=`translate(${joy.x*42}px,${joy.y*42}px)`}function endJoy(){sid=null;joy={x:0,y:0};nub.style.transform=''}stick.addEventListener('pointerup',endJoy);stick.addEventListener('pointercancel',endJoy);
+addEventListener('pointerdown',e=>{
+  if(innerWidth<=700 && e.pointerType==='touch' &&
+     !stick.contains(e.target) && e.target!==$('use') &&
+     e.target!==$('sprintBtn') && e.target!==$('flashBtn') &&
+     e.target!==$('lampStatus') && !e.target.closest('#dialog') &&
+     !e.target.closest('#menu') && !e.target.closest('#help')){
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY};
+  }
+});
+addEventListener('pointermove',e=>{
+  if(drag && drag.id===e.pointerId){
+    applyLook((e.clientX-drag.x)*1.6,(e.clientY-drag.y)*1.25,.0030);
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY};
+  }
+});
+addEventListener('pointerup',e=>{if(drag&&drag.id===e.pointerId)drag=null});
+addEventListener('pointercancel',e=>{if(drag&&drag.id===e.pointerId)drag=null});
 function blocked(x,z){if(x<.7||x>17.3||z<.7||z>17.3)return true;const walls=[{x:5.9,z:3.5,hx:.22,hz:2.9},{x:5.9,z:13.9,hx:.22,hz:2.9},{x:12.1,z:3.5,hx:.22,hz:2.9},{x:12.1,z:13.9,hx:.22,hz:2.9},{x:9,z:5.9,hx:2.95,hz:.22},{x:9,z:12.1,hx:2.95,hz:.22}];return walls.some(w=>Math.abs(x-w.x)<w.hx+.22&&Math.abs(z-w.z)<w.hz+.22)}
 function render(t){let dpr=Math.min(devicePixelRatio||1,1.7),w=Math.floor(innerWidth*dpr),h=Math.floor(innerHeight*dpr);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}gl.enable(gl.DEPTH_TEST);gl.clearColor(.015,.018,.027,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);let vp=mul(perspective(72*Math.PI/180,w/h,.08,55),view(pos,yaw,pitch));gl.uniformMatrix4fv(loc.vp,false,vp);gl.uniform3fv(loc.cam,new Float32Array(pos));gl.uniform1f(loc.time,t);gl.uniform3fv(loc.forward,new Float32Array([Math.cos(yaw)*Math.cos(pitch),Math.sin(pitch),Math.sin(yaw)*Math.cos(pitch)]));gl.uniform1f(loc.flashOn,flashlightOn?1.0:0.0);gl.drawArrays(gl.TRIANGLES,0,vertices.length/3);
  gl.uniformMatrix4fv(loc.model,false,ident)}
