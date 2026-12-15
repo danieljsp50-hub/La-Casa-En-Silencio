@@ -261,10 +261,13 @@ button:active{transform:scale(.98);filter:brightness(1.15)}
 #loading-track{height:7px;background:#ffffff24;margin:22px 0 14px;overflow:hidden}
 #loading-fill{height:100%;width:0;background:linear-gradient(90deg,#8e5149,#e0b18c);transition:width .2s}
 #loading-tip{min-height:54px;font:14px/1.6 Arial;color:#d8c7bc}
+ #chaseWarning{position:fixed;z-index:8;top:82px;left:50%;transform:translateX(-50%);display:none;padding:11px 18px;max-width:90vw;text-align:center;background:#241416ef;border:1px solid #d18b79;color:#ffe1d3;font:bold 12px Arial;letter-spacing:2px;box-shadow:0 6px 28px #000b;animation:warningPulse 1.8s ease-in-out infinite}
+ @keyframes warningPulse{0%,100%{box-shadow:0 6px 22px #000b}50%{box-shadow:0 0 24px #a94c46aa}}
+ @media(max-width:700px){#chaseWarning{top:64px;font-size:10px;letter-spacing:1px;padding:9px 12px}}
 </style></head><body>
 <canvas id="world"></canvas><div id="loading"><div class="load-panel"><div class="kicker">LA CASA EN SILENCIO</div><h2 id="loading-title">CARGANDO...</h2><div id="loading-track"><div id="loading-fill"></div></div><p id="loading-tip">Consejo: Si necesitas ayuda, no dudes en hablar con alguien de confianza.</p></div></div>
-<div id="hud"><div id="top"><span>LA CASA EN SILENCIO</span><span id="clock">NOCHE 1 · 8:43 PM</span></div><div id="objective"></div><div id="progress">RECUERDOS: 0 / 5</div><div id="stamina"><span id="staminaLabel">RESISTENCIA</span><div id="staminaTrack"><div id="staminaFill"></div></div></div><div id="dot"></div><div id="prompt"></div><div id="message"></div><div id="lampStatus" class="off">LINTERNA [F] · APAGADA</div><div id="vignette"></div></div>
-<div id="mobile"><div id="stick"><div id="nub"></div></div><button id="use" aria-label="Interactuar">E<br><small>USAR</small></button><button id="sprintBtn" aria-label="Mantener para correr">CORRER</button><button id="flashBtn" aria-label="Encender o apagar linterna">LUZ</button></div><div id="flash"></div>
+<div id="hud"><div id="top"><span>LA CASA EN SILENCIO</span><span id="clock">NOCHE 1 · 8:43 PM</span></div><div id="objective"></div><div id="progress">MISIONES: 0 / 9</div><div id="stamina"><span id="staminaLabel">RESISTENCIA</span><div id="staminaTrack"><div id="staminaFill"></div></div></div><div id="dot"></div><div id="prompt"></div><div id="message"></div><div id="lampStatus" class="off">LINTERNA [F] · APAGADA</div><div id="vignette"></div></div>
+<div id="mobile"><div id="stick"><div id="nub"></div></div><button id="use" aria-label="Interactuar">E<br><small>USAR</small></button><button id="sprintBtn" aria-label="Mantener para correr">CORRER</button><button id="flashBtn" aria-label="Encender o apagar linterna">LUZ</button></div><div id="chaseWarning" role="status">¡CUIDADO: FRANCO TE PERSIGUE!</div><div class="overlay" id="caught" style="display:none;z-index:12"><div class="panel" style="text-align:center"><div class="kicker" id="caught-kicker">TE ENCONTRÓ</div><h1 class="menu-title" id="caught-title">FRANCO</h1><p id="caught-copy">Franco te encontró. Respira y vuelve a intentarlo.</p><button id="caught-retry">VOLVER A INTENTAR</button></div></div><div id="flash"></div>
 <div class="overlay" id="menu"><div class="panel">
 <div class="demo-banner">
   <span class="demo-stamp">VERSIÓN DEMO</span>
@@ -278,7 +281,7 @@ button:active{transform:scale(.98);filter:brightness(1.15)}
 <div class="scene scene-hall"><span class="scene-label">EL PASILLO</span></div>
 <div class="scene scene-room"><span class="scene-label">RECUERDOS</span></div>
 </div><div class="menu-tagline">NO TODAS LAS PUERTAS QUIEREN ABRIRSE</div>
-<div class="menu-grid"><div class="menu-copy"><div class="kicker">Una experiencia narrativa · Terror psicológico 3D</div><div class="menu-meta">ARCHIVO 08:43 PM &nbsp; / &nbsp; NOCHE 01</div><h1 class="menu-title">LA CASA<br>EN SILENCIO</h1><div class="menu-rule"></div><p>Eres Alex. Son las 8:43 de la noche. Franco y Amnoris vuelven a discutir, y la casa parece guardar cada palabra.</p><p style="font-size:15px">Explora la casa, completa pequeñas misiones, encuentra recuerdos y descubre una verdad que Alex necesita escuchar.</p><button id="start">Entrar en la casa</button><button class="secondary" id="controls">Controles</button><a class="menu-discord" href="https://discord.gg/MBH9hjv8T" target="_blank" rel="noopener">DISCORD OFICIAL ↗</a><label class="language-row">IDIOMA <select id="language"><option value="es">Español</option><option value="en">English</option><option value="fr">Français</option></select></label><label class="language-row" id="deviceRow">DISPOSITIVO <select id="deviceMode"><option value="auto">Automático</option><option value="pc">PC</option><option value="tablet">Tablet / iPad</option></select></label><div class="note">WASD: caminar · SHIFT: correr (consume resistencia) · Ratón bloqueado: mirar · E: interactuar · F: linterna.<br>En móvil: joystick para caminar · mantén CORRER · toca LUZ · desliza para mirar.</div></div><aside class="menu-side"><div class="kicker">Antes de comenzar</div><div class="warning"><strong>ADVERTENCIAS DE CONTENIDO</strong><p>Esta historia ficticia incluye discusiones familiares, tensión emocional, ambientes oscuros, sonidos repentinos y sustos breves. No contiene violencia gráfica.</p></div><div class="warning"><strong>CUIDADO Y ACCESIBILIDAD</strong><p>Si algo te incomoda, pausa o sal del juego. Puedes activar el modo de sensibilidad visual reducida antes de empezar.</p></div><div class="access-row"><label for="safeMode"><b>Modo sin destellos</b><br><span style="color:#aaa;font-size:11px">Reduce flashes, sacudidas y efectos repentinos.</span></label><label class="switch"><input id="safeMode" type="checkbox" checked><span></span></label></div><div class="note">Recomendación: juega con el brillo cómodo y volumen moderado. Duración estimada: 15–20 minutos.</div><div class="build-line"><span>BUILD DE PRUEBA · DEMO</span><span>GRACIAS POR JUGAR</span></div></aside></div></div></div>
+<div class="menu-grid"><div class="menu-copy"><div class="kicker">Una experiencia narrativa · Terror psicológico 3D</div><div class="menu-meta">ARCHIVO 08:43 PM &nbsp; / &nbsp; NOCHE 01</div><h1 class="menu-title">LA CASA<br>EN SILENCIO</h1><div class="menu-rule"></div><p>Eres Alex. Son las 8:43 de la noche. Franco y Amnoris vuelven a discutir, y la casa parece guardar cada palabra.</p><p style="font-size:15px">Explora la casa, encuentra seis recuerdos y descubre por qué Franco está enfadado con Alex.</p><button id="start">Entrar en la casa</button><button class="secondary" id="controls">Controles</button><a class="menu-discord" href="https://discord.gg/MBH9hjv8T" target="_blank" rel="noopener">DISCORD OFICIAL ↗</a><label class="language-row">IDIOMA <select id="language"><option value="es">Español</option><option value="en">English</option><option value="fr">Français</option></select></label><label class="language-row" id="deviceRow">DISPOSITIVO <select id="deviceMode"><option value="auto">Automático</option><option value="pc">PC</option><option value="tablet">Tablet / iPad</option></select></label><div class="note">WASD: caminar · SHIFT: correr (consume resistencia) · Ratón bloqueado: mirar · E: interactuar · F: linterna.<br>En móvil: joystick para caminar · mantén CORRER · toca LUZ · desliza para mirar.</div></div><aside class="menu-side"><div class="kicker">Antes de comenzar</div><div class="warning"><strong>ADVERTENCIAS DE CONTENIDO</strong><p>Esta historia ficticia incluye discusiones familiares, tensión emocional, ambientes oscuros, sonidos repentinos y sustos breves. No contiene violencia gráfica.</p></div><div class="warning"><strong>CUIDADO Y ACCESIBILIDAD</strong><p>Si algo te incomoda, pausa o sal del juego. Puedes activar el modo de sensibilidad visual reducida antes de empezar.</p></div><div class="access-row"><label for="safeMode"><b>Modo sin destellos</b><br><span style="color:#aaa;font-size:11px">Reduce flashes, sacudidas y efectos repentinos.</span></label><label class="switch"><input id="safeMode" type="checkbox" checked><span></span></label></div><div class="note">Recomendación: juega con el brillo cómodo y volumen moderado. Duración estimada: 15–20 minutos.</div><div class="build-line"><span>BUILD DE PRUEBA · DEMO</span><span>GRACIAS POR JUGAR</span></div></aside></div></div></div>
 <div class="overlay" id="help" style="display:none"><div class="panel"><div class="kicker">Controles</div><h1 style="font-size:48px">MIRA A TU<br>ALREDEDOR</h1><p>En computadora, al entrar se bloquea el ratón y el cursor se oculta: mueve el ratón para mirar; el punto del centro indica hacia dónde mira la cámara. Pulsa ESC para liberar el ratón. Si el navegador no permite bloquearlo, mantén clic izquierdo y arrastra. Usa WASD para caminar, SHIFT para correr (la resistencia se recupera al descansar), E para interactuar y F para la linterna.<br><br>En móvil, usa el joystick izquierdo para caminar, mantén CORRER para correr, desliza la zona derecha para mirar, toca LUZ para encender o apagar la linterna y pulsa USAR cuando aparezca una interacción.</p><button id="back">Volver</button></div></div>
 <div id="dialog"><div class="panel"><div id="speaker">ALEX</div><p id="line"></p><button id="next">Continuar</button></div></div>
 <div class="overlay" id="ending" style="display:none;z-index:9"><div class="panel" style="text-align:center"><div class="kicker" id="ending-kicker">FINAL DE LA DEMO</div><h1 class="menu-title" id="ending-title">LA CASA<br>EN SILENCIO</h1><p id="ending-copy">Alex entiende que no tiene que cargar con los problemas de los adultos. La noche no lo cambió todo, pero fue el comienzo de pedir ayuda.</p><div class="menu-rule"></div><p class="note" id="ending-thanks">Gracias por jugar. Esta historia continuará…</p><button id="restart">VOLVER AL MENÚ</button><a class="menu-discord" href="https://discord.gg/MBH9hjv8T" target="_blank" rel="noopener">DISCORD OFICIAL ↗</a></div></div>
@@ -305,7 +308,7 @@ en:{
 'Una experiencia narrativa · Terror psicológico 3D':'A narrative experience · 3D psychological horror',
 'ARCHIVO 08:43 PM':'FILE 08:43 PM','NOCHE 01':'NIGHT 01',
 'Eres Alex. Son las 8:43 de la noche. Franco y Amnoris vuelven a discutir, y la casa parece guardar cada palabra.':'You are Alex. It is 8:43 PM. Franco and Amnoris are arguing again, and the house seems to keep every word.',
-'Explora la casa, completa pequeñas misiones, encuentra recuerdos y descubre una verdad que Alex necesita escuchar.':'Explore the rooms, find five memories, and discover a truth Alex needs to hear.',
+'Explora la casa, completa pequeñas misiones, encuentra recuerdos y descubre una verdad que Alex necesita escuchar.':'Explore the rooms, find six memories, and discover a truth Alex needs to hear.',
 'Antes de comenzar':'Before you begin','ADVERTENCIAS DE CONTENIDO':'CONTENT WARNINGS',
 'Esta historia ficticia incluye discusiones familiares, tensión emocional, ambientes oscuros, sonidos repentinos y sustos breves. No contiene violencia gráfica.':'This fictional story includes family arguments, emotional tension, dark environments, sudden sounds, and brief scares. It contains no graphic violence.',
 'CUIDADO Y ACCESIBILIDAD':'CARE & ACCESSIBILITY',
@@ -340,19 +343,21 @@ en:{
 'No puedo abrirla todavía.':'I cannot open it yet.',
 'FINAL DE LA DEMO':'DEMO ENDING','Gracias por jugar. Esta historia continuará…':'Thank you for playing. This story will continue…',
 'VOLVER AL MENÚ':'BACK TO MENU',
-'Dibujo doblado':'Folded drawing','Fotografía familiar':'Family photograph','Una taza':'A cup','Reloj detenido':'Stopped clock','Una carta':'A letter',
+'Dibujo doblado':'Folded drawing','Fotografía familiar':'Family photograph','Una taza':'A cup','Reloj detenido':'Stopped clock','Una carta':'A letter','Receta de panqueques':'Pancake recipe',
 'Alex dibujó una casa con tres ventanas. En el papel, todos están dentro… pero nadie se mira.':'Alex drew a house with three windows. Everyone is inside… but no one looks at anyone.',
 'Alex, Franco y Amnoris en un día tranquilo. La foto no arregla nada, pero recuerda que también hubo momentos buenos.':'Alex, Franco, and Amnoris on a peaceful day. The photo fixes nothing, but it reminds him there were good moments too.',
 'La taza favorita de Amnoris. Una nota debajo dice: «No fue tu culpa. Los adultos deben resolver sus problemas».':'Amnoris’s favorite cup. A note underneath says: “It was not your fault. Adults must solve their own problems.”',
 'Las 8:43. Alex piensa que el tiempo se queda quieto cuando escucha discutir a sus padres.':'8:43. Alex thinks time stands still when he hears his parents arguing.',
-'«Alex: no tienes que elegir un lado. No es tu trabajo mantener la paz de esta casa».':'“Alex: you do not have to choose sides. It is not your job to keep this house peaceful.”'
+'«Alex: no tienes que elegir un lado. No es tu trabajo mantener la paz de esta casa».':'“Alex: you do not have to choose sides. It is not your job to keep this house peaceful.”',
+'Una receta escrita a mano con pequeñas manchas de harina. Alex recuerda una mañana en la que prepararon panqueques juntos y la cocina se llenó de risas. No significa que todo esté bien ahora, pero ese momento también fue real.':'A handwritten recipe with little flour stains. Alex remembers a morning when they made pancakes together and the kitchen filled with laughter. It does not mean everything is fine now, but that moment was real too.',
+'Habíamos prometido repetirlo algún domingo.':'We had promised to do it again one Sunday.','Puedo guardar este recuerdo sin sentir que tengo que hacer que todo vuelva a ser igual.':'I can keep this memory without feeling that I have to make everything the way it was.'
 },
 fr:{
 'Entrar en la casa':'Entrer dans la maison','Controles':'Commandes','DISCORD OFICIAL ↗':'DISCORD OFFICIEL ↗','IDIOMA':'LANGUE',
 'Una experiencia narrativa · Terror psicológico 3D':'Une expérience narrative · Horreur psychologique 3D',
 'ARCHIVO 08:43 PM':'DOSSIER 20:43','NOCHE 01':'NUIT 01',
 'Eres Alex. Son las 8:43 de la noche. Franco y Amnoris vuelven a discutir, y la casa parece guardar cada palabra.':'Tu es Alex. Il est 20 h 43. Franco et Amnoris se disputent encore, et la maison semble garder chaque parole.',
-'Explora la casa, completa pequeñas misiones, encuentra recuerdos y descubre una verdad que Alex necesita escuchar.':'Explore les pièces, trouve cinq souvenirs et découvre une vérité qu’Alex doit entendre.',
+'Explora la casa, completa pequeñas misiones, encuentra recuerdos y descubre una verdad que Alex necesita escuchar.':'Explore les pièces, trouve six souvenirs et découvre une vérité qu’Alex doit entendre.',
 'Antes de comenzar':'Avant de commencer','ADVERTENCIAS DE CONTENIDO':'AVERTISSEMENTS',
 'Esta historia ficticia incluye discusiones familiares, tensión emocional, ambientes oscuros, sonidos repentinos y sustos breves. No contiene violencia gráfica.':'Cette histoire fictive comprend des disputes familiales, une tension émotionnelle, des lieux sombres, des sons soudains et de brèves frayeurs. Elle ne contient pas de violence graphique.',
 'CUIDADO Y ACCESIBILIDAD':'BIEN-ÊTRE ET ACCESSIBILITÉ',
@@ -385,7 +390,7 @@ fr:{
 'La cerradura de la puerta principal hace clic.':'La serrure de la porte d’entrée clique.',
 'FINAL DE LA DEMO':'FIN DE LA DÉMO','Gracias por jugar. Esta historia continuará…':'Merci d’avoir joué. Cette histoire continuera…',
 'VOLVER AL MENÚ':'RETOUR AU MENU',
-'Dibujo doblado':'Dessin plié','Fotografía familiar':'Photo de famille','Una taza':'Une tasse','Reloj detenido':'Horloge arrêtée','Una carta':'Une lettre',
+'Dibujo doblado':'Dessin plié','Fotografía familiar':'Photo de famille','Una taza':'Une tasse','Reloj detenido':'Horloge arrêtée','Una carta':'Une lettre','Receta de panqueques':'Recette de crêpes',
 'Alex dibujó una casa con tres ventanas. En el papel, todos están dentro… pero nadie se mira.':'Alex a dessiné une maison avec trois fenêtres. Tout le monde est à l’intérieur… mais personne ne se regarde.',
 'Alex, Franco y Amnoris en un día tranquilo. La foto no arregla nada, pero recuerda que también hubo momentos buenos.':'Alex, Franco et Amnoris lors d’une journée paisible. La photo ne répare rien, mais rappelle qu’il y a aussi eu de bons moments.',
 'La taza favorita de Amnoris. Una nota debajo dice: «No fue tu culpa. Los adultos deben resolver sus problemas».':'La tasse préférée d’Amnoris. Une note dessous dit : « Ce n’était pas ta faute. Les adultes doivent résoudre leurs problèmes. »',
@@ -404,7 +409,7 @@ Object.assign(dictionary.en,{
 'Me gustaría que esta noche fuera diferente.':'I wish tonight could be different.',
 'Tal vez necesitaba leer esto desde hace mucho tiempo.':'Maybe I needed to read this a long time ago.',
 'Puedo querer a los dos sin tener que escoger entre ellos.':'I can love them both without having to choose between them.',
-'He encontrado cinco recuerdos, pero no tengo que quedarme atrapado en ellos.':'I found five memories, but I do not have to stay trapped in them.',
+'He encontrado seis recuerdos, pero no tengo que quedarme atrapado en ellos.':'I found six memories, but I do not have to stay trapped in them.',
 'Voy a ir a la puerta principal. Puedo salir, respirar y hablar con alguien de confianza.':'I am going to the front door. I can go outside, breathe, and talk to someone I trust.',
 'No tengo que resolver lo que pasa entre ellos.':'I do not have to solve what is happening between them.',
 'Puedo contarle a alguien de confianza cómo me siento.':'I can tell someone I trust how I feel.',
@@ -412,7 +417,7 @@ Object.assign(dictionary.en,{
 'La casa sigue aquí, y mis recuerdos también. Pero no tengo que enfrentarlo todo a solas.':'The house is still here, and so are my memories. But I do not have to face everything alone.',
 'Modo sin destellos activado.':'Reduced-flash mode enabled.','Modo sin destellos desactivado.':'Reduced-flash mode disabled.',
 'No se pudo bloquear el ratón. Mantén clic izquierdo y arrastra para mirar.':'The mouse could not be locked. Hold the left mouse button and drag to look.',
-'ABRIR LA PUERTA PRINCIPAL':'OPEN THE FRONT DOOR','CORRER':'SPRINT','USAR':'USE','LUZ':'LIGHT'
+'ABRIR LA PUERTA PRINCIPAL':'OPEN THE FRONT DOOR','CORRER':'SPRINT','USAR':'USE','LUZ':'LIGHT','¡CUIDADO: FRANCO TE PERSIGUE!':'WARNING: FRANCO IS CHASING YOU!','TE ENCONTRÓ':'HE FOUND YOU','Franco te encontró. Respira y vuelve a intentarlo.':'Franco found you. Take a breath and try again.','VOLVER A INTENTAR':'TRY AGAIN'
 });
 Object.assign(dictionary.fr,{
 'Recuerdo cuando todavía cenábamos juntos.':'Je me souviens de l’époque où nous dînions encore ensemble.',
@@ -425,7 +430,7 @@ Object.assign(dictionary.fr,{
 'Me gustaría que esta noche fuera diferente.':'J’aimerais que cette nuit soit différente.',
 'Tal vez necesitaba leer esto desde hace mucho tiempo.':'J’avais peut-être besoin de lire cela depuis longtemps.',
 'Puedo querer a los dos sin tener que escoger entre ellos.':'Je peux les aimer tous les deux sans avoir à choisir entre eux.',
-'He encontrado cinco recuerdos, pero no tengo que quedarme atrapado en ellos.':'J’ai trouvé cinq souvenirs, mais je n’ai pas à rester prisonnier de ces souvenirs.',
+'He encontrado seis recuerdos, pero no tengo que quedarme atrapado en ellos.':'J’ai trouvé six souvenirs, mais je n’ai pas à rester prisonnier de ces souvenirs.',
 'Voy a ir a la puerta principal. Puedo salir, respirar y hablar con alguien de confianza.':'Je vais aller à la porte d’entrée. Je peux sortir, respirer et parler à quelqu’un en qui j’ai confiance.',
 'No tengo que resolver lo que pasa entre ellos.':'Je n’ai pas à résoudre ce qui se passe entre eux.',
 'Puedo contarle a alguien de confianza cómo me siento.':'Je peux dire à une personne de confiance ce que je ressens.',
@@ -433,7 +438,7 @@ Object.assign(dictionary.fr,{
 'La casa sigue aquí, y mis recuerdos también. Pero no tengo que enfrentarlo todo a solas.':'La maison est toujours là, et mes souvenirs aussi. Mais je n’ai pas à tout affronter seul.',
 'Modo sin destellos activado.':'Mode sans flash activé.','Modo sin destellos desactivado.':'Mode sans flash désactivé.',
 'No se pudo bloquear el ratón. Mantén clic izquierdo y arrastra para mirar.':'La souris n’a pas pu être verrouillée. Maintiens le clic gauche et fais glisser pour regarder.',
-'ABRIR LA PUERTA PRINCIPAL':'OUVRIR LA PORTE D’ENTRÉE','CORRER':'COURIR','USAR':'UTILISER','LUZ':'LUMIÈRE'
+'ABRIR LA PUERTA PRINCIPAL':'OUVRIR LA PORTE D’ENTRÉE','CORRER':'COURIR','USAR':'UTILISER','LUZ':'LUMIÈRE','¡CUIDADO: FRANCO TE PERSIGUE!':'ATTENTION : FRANCO TE POURSUIT !','TE ENCONTRÓ':'IL T’A TROUVÉ','Franco te encontró. Respira y vuelve a intentarlo.':'Franco t’a trouvé. Respire et réessaie.','VOLVER A INTENTAR':'RÉESSAYER'
 });
 
 Object.assign(dictionary.en,{
@@ -444,7 +449,7 @@ Object.assign(dictionary.en,{
  'Hay un teléfono en mi habitación. Quizá pueda escribirle a alguien de confianza.':'There is a phone in my room. Maybe I can message someone I trust.',
  'El teléfono tiene un mensaje sin enviar: «¿Podemos hablar? Hoy ha sido una noche difícil».':'The phone has an unsent message: “Can we talk? Tonight has been difficult.”',
  'No tengo que enviarlo ahora. Saber que puedo pedir ayuda ya es un comienzo.':'I do not have to send it now. Knowing I can ask for help is already a beginning.',
- 'Explora la casa, completa pequeñas misiones, encuentra recuerdos y descubre una verdad que Alex necesita escuchar.':'Explore the house, complete small missions, find memories, and discover a truth Alex needs to hear.'
+ 'Explora la casa, encuentra seis recuerdos y descubre por qué Franco está enfadado con Alex.':'Explore the house, find six memories, and discover why Franco is angry with Alex.'
 });
 Object.assign(dictionary.fr,{
  'Llaves de la casa':'Clés de la maison','Nota del baño':'Note de la salle de bain','Teléfono de Alex':'Téléphone d’Alex',
@@ -454,7 +459,38 @@ Object.assign(dictionary.fr,{
  'Hay un teléfono en mi habitación. Quizá pueda escribirle a alguien de confianza.':'Il y a un téléphone dans ma chambre. Je pourrais peut-être écrire à quelqu’un en qui j’ai confiance.',
  'El teléfono tiene un mensaje sin enviar: «¿Podemos hablar? Hoy ha sido una noche difícil».':'Le téléphone contient un message non envoyé : « Peut-on parler ? Cette soirée a été difficile. »',
  'No tengo que enviarlo ahora. Saber que puedo pedir ayuda ya es un comienzo.':'Je n’ai pas besoin de l’envoyer maintenant. Savoir que je peux demander de l’aide est déjà un début.',
- 'Explora la casa, completa pequeñas misiones, encuentra recuerdos y descubre una verdad que Alex necesita escuchar.':'Explore la maison, accomplis de petites missions, trouve des souvenirs et découvre une vérité qu’Alex doit entendre.'
+ 'Explora la casa, completa pequeñas misiones, encuentra recuerdos y descubre una verdad que Alex necesita escuchar.':'Explore la maison, accomplis de petites missions, trouve des souvenirs et découvre une vérité qu’Alex doit entendre.',
+'Una receta escrita a mano con pequeñas manchas de harina. Alex recuerda una mañana en la que prepararon panqueques juntos y la cocina se llenó de risas. No significa que todo esté bien ahora, pero ese momento también fue real.':'Une recette écrite à la main avec quelques taches de farine. Alex se souvient d’un matin où ils ont préparé des crêpes ensemble et où la cuisine était remplie de rires. Cela ne signifie pas que tout va bien maintenant, mais ce moment a aussi existé.',
+'Habíamos prometido repetirlo algún domingo.':'Nous avions promis de recommencer un dimanche.','Puedo guardar este recuerdo sin sentir que tengo que hacer que todo vuelva a ser igual.':'Je peux garder ce souvenir sans penser que je dois tout faire redevenir comme avant.'
+});
+Object.assign(dictionary.en,{
+ 'Otra vez están discutiendo. ¿Qué hice ahora?':'They are arguing again. What did I do this time?',
+ '¡Alex! ¡La luz del pasillo sigue encendida!':'Alex! The hallway light is still on!',
+ 'Pero yo la apagué. No hice nada…':'But I turned it off. I did not do anything…',
+ 'Franco, es solo una luz. Alex no ha hecho nada malo.':'Franco, it is just a light. Alex has done nothing wrong.',
+ '¡No quiero excusas! ¡Ven aquí!':'I do not want excuses! Come here!',
+ 'No entiendo por qué está tan enfadado. Solo quiero encontrar las notas.':'I do not understand why he is so angry. I just want to find the notes.',
+ 'Franco empieza a recorrer la casa. Camina despacio; mantén la calma y sigue buscando.':'Franco starts moving through the house. He walks slowly; stay calm and keep searching.',
+ '¡Alex! ¡Sé que estás por aquí!':'Alex! I know you are around here!',
+ 'No hice nada. No tengo que cargar con su enfado.':'I did nothing. I do not have to carry his anger.',
+ 'Los pasos de Franco se acercan por el pasillo.':'Franco’s footsteps are getting closer in the hallway.',
+ 'La luz estaba apagada. Quizá papá se confundió…':'The light was off. Maybe Dad got confused…',
+ 'No tienes que demostrar que eres inocente para merecer tranquilidad.':'You do not have to prove you are innocent to deserve peace.'
+});
+Object.assign(dictionary.fr,{
+ 'Explora la casa, encuentra seis recuerdos y descubre por qué Franco está enfadado con Alex.':'Explore la maison, trouve six souvenirs et découvre pourquoi Franco est en colère contre Alex.',
+ 'Otra vez están discutiendo. ¿Qué hice ahora?':'Ils se disputent encore. Qu’est-ce que j’ai fait cette fois ?',
+ '¡Alex! ¡La luz del pasillo sigue encendida!':'Alex ! La lumière du couloir est encore allumée !',
+ 'Pero yo la apagué. No hice nada…':'Mais je l’ai éteinte. Je n’ai rien fait…',
+ 'Franco, es solo una luz. Alex no ha hecho nada malo.':'Franco, ce n’est qu’une lumière. Alex n’a rien fait de mal.',
+ '¡No quiero excusas! ¡Ven aquí!':'Je ne veux pas d’excuses ! Viens ici !',
+ 'No entiendo por qué está tan enfadado. Solo quiero encontrar las notas.':'Je ne comprends pas pourquoi il est si en colère. Je veux seulement trouver les notes.',
+ 'Franco empieza a recorrer la casa. Camina despacio; mantén la calma y sigue buscando.':'Franco commence à parcourir la maison. Il marche lentement ; reste calme et continue tes recherches.',
+ '¡Alex! ¡Sé que estás por aquí!':'Alex ! Je sais que tu es par ici !',
+ 'No hice nada. No tengo que cargar con su enfado.':'Je n’ai rien fait. Je n’ai pas à porter sa colère.',
+ 'Los pasos de Franco se acercan por el pasillo.':'Les pas de Franco se rapprochent dans le couloir.',
+ 'La luz estaba apagada. Quizá papá se confundió…':'La lumière était éteinte. Papa s’est peut-être trompé…',
+ 'No tienes que demostrar que eres inocente para merecer tranquilidad.':'Tu n’as pas à prouver ton innocence pour avoir droit à la tranquillité.'
 });
 function tr(text){return (dictionary[language]&&dictionary[language][text])||text}
 function applyLanguage(){
@@ -464,6 +500,7 @@ function applyLanguage(){
  const menuMeta=document.querySelector('.menu-meta');if(menuMeta)menuMeta.textContent=language==='en'?'FILE 08:43 PM / NIGHT 01':language==='fr'?'DOSSIER 20:43 / NUIT 01':'ARCHIVO 08:43 PM / NOCHE 01';
  const set=(sel,txt)=>{const el=document.querySelector(sel);if(el)el.textContent=txt};
  const loadingTitle=$('#loading-title');if(loadingTitle)loadingTitle.textContent=language==='en'?'LOADING...':language==='fr'?'CHARGEMENT...':'CARGANDO...';
+ const chase=$('#chaseWarning');if(chase)chase.textContent=tr('¡CUIDADO: FRANCO TE PERSIGUE!');const ck=$('#caught-kicker');if(ck)ck.textContent=tr('TE ENCONTRÓ');const cc=$('#caught-copy');if(cc)cc.textContent=tr('Franco te encontró. Respira y vuelve a intentarlo.');const cr=$('#caught-retry');if(cr)cr.textContent=tr('VOLVER A INTENTAR');
   set('#start',tr('Entrar en la casa'));set('#controls',tr('Controles'));set('#back',tr('Volver'));set('#next',tr('Continuar'));
  set('.menu-tagline',language==='en'?'NOT EVERY DOOR WANTS TO OPEN':language==='fr'?'TOUTES LES PORTES NE VEULENT PAS S’OUVRIR':'NO TODAS LAS PUERTAS QUIEREN ABRIRSE');
  set('.menu-copy .kicker',tr('Una experiencia narrativa · Terror psicológico 3D'));
@@ -504,6 +541,77 @@ function cube(x,y,z,sx,sy,sz,color,glow=0){
  for(const f of faces){let ids=[1,2,3,1,3,4];for(let k of ids){let p=f[k];vertices.push(x+p[0]*sx,y+p[1]*sy,z+p[2]*sz);normals.push(...f[0]);colors.push(...color);glows.push(glow)}}
  draws.push({start:base,count:36});
 }
+// Geometría 3D adicional: esferas elipsoidales, cilindros y anillos para modelos reconocibles.
+function sphere(x,y,z,sx,sy,sz,color,glow=0,segments=12,rings=8){
+ const base=vertices.length/3;
+ for(let r=0;r<rings;r++){
+  const v0=Math.PI*r/rings,v1=Math.PI*(r+1)/rings;
+  for(let a=0;a<segments;a++){
+   const u0=2*Math.PI*a/segments,u1=2*Math.PI*(a+1)/segments;
+   const pts=[[v0,u0],[v1,u0],[v1,u1],[v0,u1]];
+   const ids=[0,1,2,0,2,3];
+   for(const id of ids){const [v,u]=pts[id];const nx=Math.sin(v)*Math.cos(u),ny=Math.cos(v),nz=Math.sin(v)*Math.sin(u);vertices.push(x+nx*sx,y+ny*sy,z+nz*sz);normals.push(nx,ny,nz);colors.push(...color);glows.push(glow)}
+  }
+ }
+ draws.push({start:base,count:vertices.length/3-base});
+}
+function cylinder(x,y,z,rBottom,rTop,h,color,glow=0,segments=14){
+ const base=vertices.length/3;
+ for(let i=0;i<segments;i++){
+  const a=i*2*Math.PI/segments,b=(i+1)*2*Math.PI/segments;
+  const x0=Math.cos(a),z0=Math.sin(a),x1=Math.cos(b),z1=Math.sin(b);
+  const pts=[[x+rBottom*x0,y-h/2,z+rBottom*z0],[x+rBottom*x1,y-h/2,z+rBottom*z1],[x+rTop*x1,y+h/2,z+rTop*z1],[x+rTop*x0,y+h/2,z+rTop*z0]];
+  for(const id of [0,1,2,0,2,3]){const q=pts[id],nx=Math.cos(id===1||id===2?b:a),nz=Math.sin(id===1||id===2?b:a);vertices.push(...q);normals.push(nx,.12,nz);colors.push(...color);glows.push(glow)}
+  // top cap
+  for(const q of [[x,y+h/2,z],pts[2],pts[3]]){vertices.push(...q);normals.push(0,1,0);colors.push(...color);glows.push(glow)}
+ }
+ draws.push({start:base,count:vertices.length/3-base});
+}
+function torus(x,y,z,major,minor,color,glow=0,segments=18,tube=7){
+ const base=vertices.length/3;
+ for(let i=0;i<segments;i++)for(let j=0;j<tube;j++){
+  const a=i*2*Math.PI/segments,b=(i+1)*2*Math.PI/segments,c=j*2*Math.PI/tube,d=(j+1)*2*Math.PI/tube;
+  const point=(u,v)=>{const rr=major+minor*Math.cos(v);return [x+rr*Math.cos(u),y+minor*Math.sin(v),z+rr*Math.sin(u)]};
+  const arr=[point(a,c),point(b,c),point(b,d),point(a,d)];
+  for(const id of [0,1,2,0,2,3]){const q=arr[id],nx=(q[0]-x),ny=(q[1]-y),nz=(q[2]-z),l=Math.hypot(nx,ny,nz)||1;vertices.push(...q);normals.push(nx/l,ny/l,nz/l);colors.push(...color);glows.push(glow)}
+ }
+ draws.push({start:base,count:vertices.length/3-base});
+}
+function detailedFurniture(){
+ // Cocina: nevera, cocina y pequeños recipientes con siluetas diferenciadas.
+ cube(.45,1.15,2.55,.72,2.15,.78,[.48,.49,.48]);cube(.45,1.18,2.145,.62,1.95,.035,[.27,.29,.30]);cube(.45,1.18,2.115,.035,1.95,.025,[.66,.67,.64]);cube(.72,1.25,2.08,.045,.42,.045,[.82,.79,.69]);
+ cube(2.15,.84,1.53,.72,.12,.62,[.16,.16,.17]);for(let z of [1.37,1.66]){cube(2.15,.56,z,.64,.34,.055,[.12,.12,.13]);cube(2.15,.57,z-.035,.22,.035,.035,[.72,.68,.59]);}
+ cylinder(1.05,1.05,1.42,.12,.12,.2,[.67,.28,.17]);sphere(1.05,1.19,1.42,.14,.1,.14,[.72,.38,.23]);
+ // Comedor: sillas con respaldo y patas cilíndricas; platos y vasos.
+ for(const [x,z] of [[13.7,1.1],[16.3,1.1],[13.7,3.1],[16.3,3.1]]){
+  cube(x,.86,z,.76,.13,.72,[.39,.25,.18]);cube(x,1.35,z+(z<2?-.29:.29),.76,.95,.13,[.34,.21,.16]);
+  for(const dx of [-.28,.28])for(const dz of [-.25,.25])cylinder(x+dx,.43,z+dz,.045,.055,.78,[.23,.15,.11]);
+ }
+ sphere(14.4,.99,1.85,.27,.035,.2,[.78,.75,.66]);torus(14.4,1.035,1.85,.17,.018,[.48,.46,.42]);
+ cylinder(15.55,1.12,2.05,.09,.08,.28,[.55,.68,.72]);
+ // Sala: sofá mullido con cojines redondeados y lámpara de pie.
+ for(const x of [7.95,9,10.05])sphere(x,1.23,2.48,.43,.19,.36,[.53,.31,.29]);
+ sphere(8.2,.72,2.45,.53,.32,.48,[.36,.17,.19]);sphere(9.8,.72,2.45,.53,.32,.48,[.36,.17,.19]);
+ cylinder(11.5,1.25,3.7,.055,.055,2.5,[.18,.16,.14]);cylinder(11.5,2.55,3.7,.34,.12,.42,[.76,.56,.34],.18);cylinder(11.5,.08,3.7,.36,.36,.12,[.16,.14,.13]);
+ // Habitación de Alex: cama con almohadas y manta, escritorio, silla y libros.
+ sphere(1.1,1.04,13.82,.48,.15,.32,[.82,.76,.67]);sphere(2.85,1.04,13.82,.48,.15,.32,[.82,.76,.67]);
+ cube(2,.96,15.05,3.12,.13,1.45,[.46,.36,.33]);cube(2,.89,15.05,3.2,.06,1.5,[.68,.59,.51]);
+ cylinder(3.9,.43,13.72,.055,.055,.8,[.19,.14,.11]);cylinder(3.9,.43,14.28,.055,.055,.8,[.19,.14,.11]);sphere(3.9,.92,14,.42,.11,.34,[.30,.22,.18]);cube(3.9,1.3,14.28,.72,.75,.12,[.31,.23,.19]);
+ for(let i=0;i<4;i++)cube(1.0, .42+i*.22,16.35,.58,.045,.72,[.48-i*.045,.31,.20]);
+ // Habitación principal: cama con cabecera, almohadas y colcha.
+ cube(15,.99,14.9,3.65,.13,1.55,[.35,.23,.25]);sphere(14.1,1.12,14.0,.58,.15,.3,[.67,.57,.55]);sphere(15.85,1.12,14.0,.58,.15,.3,[.67,.57,.55]);cube(15,.99,15.15,3.55,.08,1.25,[.47,.31,.34]);
+ // Baño: lavabo con cuenco ovalado, grifo curvo, espejo y WC de forma redondeada.
+ sphere(15.3,.99,7.67,.57,.18,.34,[.91,.89,.82]);sphere(15.3,1.08,7.67,.38,.10,.23,[.35,.39,.40]);cylinder(15.3,1.23,7.42,.045,.045,.28,[.68,.68,.62]);sphere(15.3,1.38,7.42,.09,.09,.09,[.76,.75,.69]);
+ cube(15.3,2.35,6.79,.95,1.05,.035,[.35,.48,.53],.16);cube(15.3,2.35,6.75,.83,.92,.018,[.19,.25,.29],.12);
+ sphere(16.55,.52,8.88,.43,.35,.52,[.88,.87,.80]);sphere(16.55,.83,8.52,.48,.12,.3,[.96,.95,.88]);cube(16.55,1.02,9.18,.62,.66,.45,[.87,.86,.79]);cube(16.55,1.36,9.18,.65,.055,.48,[.93,.92,.85]);
+ // Plantas: maceta, tallo y hojas claramente reconocibles.
+ cylinder(5.1,.38,2.4,.28,.20,.52,[.42,.20,.13]);cylinder(5.1,.94,2.4,.035,.025,.72,[.20,.34,.18]);
+ for(let i=0;i<6;i++){const a=i*Math.PI/3;sphere(5.1+Math.cos(a)*.27,1.12+(i%2)*.12,2.4+Math.sin(a)*.27,.22,.09,.12,[.17,.34,.20]);}
+ // Marcos de cuadros y fotografías en las paredes.
+ cube(4,2.55,.07,1.32,.98,.10,[.43,.31,.24]);cube(4,2.55,.005,1.12,.78,.035,[.15,.22,.25]);sphere(3.78,2.62,-.025,.19,.22,.025,[.64,.47,.35]);sphere(4.22,2.62,-.025,.19,.22,.025,[.64,.47,.35]);
+ // Tirador de la puerta principal redondeado.
+ sphere(9.72,1.35,17.57,.10,.10,.075,[1,.78,.40],.55);
+}
 function room(){
  // timber floor with individual boards
  cube(9,-.18,9,18,.35,18,[.20,.16,.15]);
@@ -513,9 +621,9 @@ function room(){
  cube(.05,2,9,.18,4,18,[.19,.18,.21]);cube(17.95,2,9,.18,4,18,[.19,.18,.21]);
  cube(9,4.08,9,18,.16,18,[.09,.095,.12]);
  // partitions leaving openings
- cube(5.9,2,3.5,.16,4,5.8,[.24,.21,.22]);cube(5.9,2,13.9,.16,4,5.8,[.24,.21,.22]);
+ cube(5.9,2,3.5,.16,4,5.8,[.24,.21,.22]);cube(5.9,2,11.8,.16,4,1.4,[.24,.21,.22]);cube(5.9,2,15.6,.16,4,2.4,[.24,.21,.22]); // Abertura de puerta hacia la habitación de Alex
  cube(12.1,2,3.5,.16,4,5.8,[.23,.2,.21]);cube(12.1,2,13.9,.16,4,5.8,[.23,.2,.21]);
- cube(9,2,5.9,5.9,4,.16,[.22,.2,.22]);cube(9,2,12.1,5.9,4,.16,[.22,.2,.22]);
+ cube(9,2,5.9,5.9,4,.16,[.22,.2,.22]);cube(7.0,2,12.1,1.9,4,.16,[.22,.2,.22]);cube(11.0,2,12.1,1.9,4,.16,[.22,.2,.22]); // Abertura del pasillo hacia las habitaciones
  // baseboards and wall trim
  for(let z of [.2,17.8])cube(9,.18,z,17.5,.22,.1,[.12,.095,.09]);
  for(let x of [.2,17.8])cube(x,.18,9,.1,.22,17.5,[.12,.095,.09]);
@@ -532,8 +640,26 @@ function room(){
  cube(2,.45,15,3.5,.65,2.6,[.28,.22,.19]);cube(2,.84,14.4,3.4,.18,1.3,[.62,.56,.5]);cube(.9,1.0,13.85,1,.22,.55,[.75,.68,.59]);cube(3.0,1.0,13.85,1,.22,.55,[.75,.68,.59]);
  // parent's room bed
  cube(15,.48,15,4,.7,2.8,[.20,.15,.17]);cube(15,.9,14.35,3.9,.2,1.4,[.40,.27,.29]);
- // doors, frames, wall art
- cube(9,1.35,17.78,2.0,2.7,.12,[.25,.16,.13],.02);cube(9.8,1.35,17.68,.07,.07,.05,[.8,.57,.27],.35);
+ // Puerta principal: marco ancho, madera contrastada, bordes iluminados y señal superior.
+ cube(9,1.35,17.78,2.0,2.7,.12,[.34,.105,.075],.08);
+ // Paneles de la puerta para que se distinga claramente de la pared.
+ cube(9,1.35,17.695,1.58,2.28,.045,[.43,.16,.105],.12);
+ cube(9,.72,17.66,1.28,.72,.035,[.31,.105,.075],.05);
+ cube(9,1.88,17.66,1.28,.92,.035,[.31,.105,.075],.05);
+ // Marco grueso y molduras doradas a ambos lados y arriba.
+ cube(7.78,1.42,17.68,.22,3.0,.28,[.62,.39,.22],.22);
+ cube(10.22,1.42,17.68,.22,3.0,.28,[.62,.39,.22],.22);
+ cube(9,2.91,17.68,2.66,.22,.28,[.72,.48,.27],.32);
+ cube(9,3.08,17.66,2.05,.10,.20,[.92,.68,.34],.7);
+ // Tirador grande y brillante, fácil de localizar.
+ cube(9.72,1.35,17.625,.10,.34,.07,[.95,.72,.32],.85);
+ cube(9.72,1.52,17.625,.20,.08,.08,[1,.82,.48],.9);
+ // Luces de pared y alfombra que conducen visualmente hacia la salida.
+ cube(7.35,2.35,17.58,.22,.42,.12,[.92,.61,.30],.75);
+ cube(10.65,2.35,17.58,.22,.42,.12,[.92,.61,.30],.75);
+ cube(9,.035,16.55,2.5,.035,1.75,[.34,.18,.12],.08);
+ cube(9,.058,16.55,2.24,.018,1.48,[.48,.28,.16],.12);
+ // Puertas interiores y cuadros.
  cube(4.0,2.55,.17,1.2,.85,.08,[.10,.08,.08]);cube(4,2.55,.11,1.0,.65,.04,[.43,.31,.26]);
  cube(14,2.55,17.78,1.4,.9,.08,[.12,.09,.09]);cube(14,2.55,17.72,1.2,.7,.03,[.35,.29,.27]);
  // hanging lamps with glowing shades
@@ -545,6 +671,8 @@ function room(){
  cube(15.3,.48,7.65,1.25,.85,.72,[.78,.77,.70]);cube(15.3,.98,7.42,1.0,.12,.38,[.88,.86,.78]);
  cube(16.55,.43,8.9,.82,.72,1.0,[.78,.78,.72]);cube(16.55,.82,8.55,.9,.18,.5,[.9,.89,.82]);
  cube(15.3,2.35,6.78,1.0,1.1,.06,[.28,.34,.38],.12);
+ // Entrada visible a la habitación de Alex: marco cálido y letrero discreto.
+ cube(5.78,1.35,13.35,.16,2.65,1.75,[.48,.29,.18],.12);cube(5.68,1.35,13.35,.08,2.35,1.35,[.20,.12,.09],.05);cube(5.56,2.82,13.35,.16,.22,1.9,[.72,.49,.29],.35);
  // Más detalles en la habitación de Alex: escritorio, silla y estantería.
  cube(3.9,.82,14.0,1.5,.12,.72,[.35,.24,.18]);cube(3.9,1.28,14.0,.08,.85,.08,[.18,.14,.12]);
  cube(4.55,.45,14.0,.48,.75,.48,[.24,.19,.17]);cube(1.0,1.45,16.7,.22,2.4,1.0,[.25,.18,.15]);
@@ -552,26 +680,63 @@ function room(){
  cube(13,.45,15.8,.65,.8,.65,[.16,.13,.11]);for(let a=0;a<5;a++)cube(13+Math.sin(a*1.2)*.35,1.1+Math.random()*.3,15.8+Math.cos(a*1.2)*.3,.16,.7,.16,[.12,.24,.15]);
 }
 room();
-// Objetos de misión y recuerdos visibles como pequeños objetos luminosos en el escenario.
-cube(3.3,1.18,3.2,.24,.24,.24,[.95,.48,.28],1.35);
-cube(15,1.18,3,.25,.25,.25,[.9,.68,.42],1.25);
-cube(2.5,1.18,15,.24,.24,.24,[.85,.38,.32],1.3);
-cube(15,1.18,15,.24,.24,.24,[.65,.72,.9],1.3);
-cube(9,1.18,9,.24,.24,.24,[.95,.55,.3],1.35);
-// Objetos de las nuevas misiones: llaves, nota del baño y teléfono.
-cube(2.2,1.2,2.8,.22,.12,.3,[.9,.72,.32],1.15);
-cube(15.0,1.2,8.9,.22,.12,.3,[.78,.82,.9],1.1);
-cube(4.0,1.2,14.0,.25,.16,.2,[.3,.72,.55],1.1);
+detailedFurniture();
+// Recuerdos y misiones: cada objeto tiene una silueta propia, no son cubos genéricos.
+// Dibujo doblado: hoja, trazos de colores y doblez.
+cube(3.3,1.08,3.2,.46,.035,.36,[.82,.78,.66],.12);cube(3.3,1.105,3.2,.39,.012,.29,[.91,.87,.74]);
+cube(3.22,1.118,3.16,.18,.012,.025,[.36,.48,.58]);cube(3.36,1.118,3.23,.12,.012,.025,[.72,.34,.28]);
+// Fotografía familiar: marco, imagen y pequeñas figuras.
+cube(15,1.20,3,.48,.055,.36,[.52,.34,.22],.18);cube(15,1.235,3,.39,.018,.27,[.24,.35,.38]);
+sphere(14.91,1.27,2.98,.055,.065,.025,[.78,.60,.45]);sphere(15.08,1.27,2.98,.055,.065,.025,[.79,.64,.49]);
+// Taza: cuerpo de cerámica, borde y asa.
+cylinder(2.5,1.13,15,.13,.16,.25,[.78,.72,.62],.15);torus(2.5,1.27,15,.135,.025,[.92,.87,.76],.12);torus(2.66,1.16,15,.09,.025,[.78,.72,.62]);
+// Reloj de sobremesa: base, caja circular y manecillas.
+cube(15,1.06,15,.42,.10,.22,[.30,.23,.20]);cylinder(15,1.34,15,.22,.22,.12,[.39,.31,.25]);sphere(15,1.34,14.93,.18,.18,.035,[.78,.72,.59]);
+cube(15,1.35,14.89,.018,.24,.018,[.22,.17,.14]);cube(15.07,1.39,14.89,.14,.018,.018,[.22,.17,.14]);
+// Mesa auxiliar de madera en el centro: la carta queda apoyada sobre la superficie.
+// Tablero, faldón y cuatro patas para que se reconozca como una mesa real en primera persona.
+cube(9,.78,9,1.75,.14,1.12,[.39,.25,.17],.10);
+cube(9,.69,9,1.48,.08,.88,[.31,.19,.13],.08);
+for(const x of [8.28,9.72])for(const z of [8.57,9.43])cube(x,.37,z,.12,.72,.12,[.24,.15,.11],.06);
+// Carta de papel envejecido, colocada directamente sobre el tablero (ya no flota).
+cube(9,.866,9,.48,.025,.34,[.83,.76,.62],.12);
+for(let i=0;i<4;i++)cube(8.92,.883,8.91+i*.065,.25,.008,.012,[.42,.36,.30]);
+// Llaves: aro metálico, eje y dientes.
+torus(2.2,1.16,2.8,.105,.025,[.91,.73,.35],.6);cylinder(2.34,1.16,2.8,.025,.025,.28,[.92,.75,.38],.55);cube(2.46,1.10,2.8,.09,.035,.045,[.92,.75,.38],.5);cube(2.42,1.22,2.8,.045,.035,.045,[.92,.75,.38],.5);
+// Nota del baño: hoja blanca con líneas.
+cube(15,1.12,8.9,.34,.025,.26,[.88,.87,.78],.2);for(let i=0;i<3;i++)cube(15,1.14,8.82+i*.065,.22,.008,.012,[.38,.42,.43]);
+// Teléfono: cuerpo oscuro, pantalla y botón.
+cube(4,1.13,14,.22,.055,.36,[.12,.14,.16],.2);cube(4,1.164,14,.18,.012,.29,[.24,.48,.50],.45);sphere(4,1.17,14.15,.025,.012,.025,[.85,.84,.76]);
+// Receta de panqueques: hoja, texto y pequeño panqueque al lado.
+cube(6.5,1.09,4.8,.42,.025,.32,[.88,.80,.65],.15);for(let i=0;i<4;i++)cube(6.48,1.11,4.70+i*.055,.29-(i%2)*.05,.008,.012,[.48,.38,.28]);
+sphere(6.83,1.12,4.8,.13,.035,.12,[.72,.48,.27]);sphere(6.83,1.16,4.8,.095,.018,.09,[.91,.70,.43]);
 
+// Modelo 3D móvil de Franco: silueta humana reconocible con ropa oscura y rostro.
+const fatherStart=vertices.length/3;
+cube(0,.18,0,.25,.36,.28,[.12,.105,.10]); // zapatos
+cube(0,.98,0,.76,1.02,.43,[.29,.235,.21]); // torso/chaqueta
+cube(0,.43,0,.70,.20,.42,[.16,.13,.12]);
+sphere(0,1.78,0,.29,.34,.27,[.78,.60,.48]); // cabeza
+sphere(0,1.99,-.015,.30,.16,.28,[.12,.105,.095]); // cabello
+cube(-.45,1.02,0,.22,.86,.25,[.17,.145,.135]);cube(.45,1.02,0,.22,.86,.25,[.17,.145,.135]); // brazos
+cube(-.45,.53,0,.19,.18,.22,[.63,.48,.38]);cube(.45,.53,0,.19,.18,.22,[.63,.48,.38]);
+const fatherCount=vertices.length/3-fatherStart;
+const fatherGeometry={v:vertices.slice(fatherStart*3),n:normals.slice(fatherStart*3),c:colors.slice(fatherStart*3),g:glows.slice(fatherStart)};
+vertices.length=fatherStart*3;normals.length=fatherStart*3;colors.length=fatherStart*3;glows.length=fatherStart;
 const data=new Float32Array(vertices.length+normals.length+colors.length+glows.length);
 const buffers=[vertices,normals,colors,glows].map(arr=>{let b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);return b});
 function attr(buffer,loc,size){gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,size,gl.FLOAT,false,0,0)}
 attr(buffers[0],loc.pos,3);attr(buffers[1],loc.nor,3);attr(buffers[2],loc.col,3);attr(buffers[3],loc.glow,1);
+const fatherBuffers=[fatherGeometry.v, fatherGeometry.n, fatherGeometry.c, fatherGeometry.g].map(arr=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);return b});
+function bindFatherBuffers(){attr(fatherBuffers[0],loc.pos,3);attr(fatherBuffers[1],loc.nor,3);attr(fatherBuffers[2],loc.col,3);attr(fatherBuffers[3],loc.glow,1)}
+function bindWorldBuffers(){attr(buffers[0],loc.pos,3);attr(buffers[1],loc.nor,3);attr(buffers[2],loc.col,3);attr(buffers[3],loc.glow,1)}
+
 const ident=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);gl.uniformMatrix4fv(loc.model,false,ident);
 function perspective(fov,aspect,near,far){let f=1/Math.tan(fov/2),nf=1/(near-far);return new Float32Array([f/aspect,0,0,0,0,f,0,0,0,0,(far+near)*nf,-1,0,0,2*far*near*nf,0])}
 function view(pos,yaw,pitch){let fx=Math.cos(yaw)*Math.cos(pitch),fy=Math.sin(pitch),fz=Math.sin(yaw)*Math.cos(pitch);let zx=-fx,zy=-fy,zz=-fz;let xx=zz,xy=0,xz=-zx;let ll=Math.hypot(xx,xz)||1;xx/=ll;xz/=ll;let yx=zy*xz-zz*xy,yy=zz*xx-zx*xz,yz=zx*xy-zy*xx;let m=new Float32Array(16);m[0]=xx;m[1]=yx;m[2]=zx;m[3]=0;m[4]=xy;m[5]=yy;m[6]=zy;m[7]=0;m[8]=xz;m[9]=yz;m[10]=zz;m[11]=0;m[12]=-(xx*pos[0]+xy*pos[1]+xz*pos[2]);m[13]=-(yx*pos[0]+yy*pos[1]+yz*pos[2]);m[14]=-(zx*pos[0]+zy*pos[1]+zz*pos[2]);m[15]=1;return m}
 function mul(a,b){let o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o}
 let pos=[9,1.65,8],yaw=-Math.PI/2,pitch=0,yawTarget=-Math.PI/2,pitchTarget=0,keys={},locked=false,started=false,last=0,elapsed=0,found=0,phase=0,scareTime=0,joy={x:0,y:0},drag=null,dialogs=[],after=null;
+let fatherActive=false,fatherPos=[9,3.7],fatherNext=[9,3.7],fatherPathTimer=0,fatherMessageTimer=0;
 let reducedVisuals=true;
 let flashlightOn=true;
 let stamina=100, sprintTouch=false, audioCtx=null, stepDistance=0, wasMoving=false;
@@ -589,11 +754,12 @@ const items=[
 {p:[15,1,3],name:'Fotografía familiar',text:'Alex, Franco y Amnoris en un día tranquilo. La foto no arregla nada, pero recuerda que también hubo momentos buenos.',extra:['A veces pienso que si encuentro una foto feliz, todo volverá a ser como antes.','Pero una foto no puede resolver lo que está pasando ahora.']},
 {p:[2.5,1,15],name:'Una taza',text:'La taza favorita de Amnoris. Una nota debajo dice: «No fue tu culpa. Los adultos deben resolver sus problemas».',extra:['¿Por qué siento que tengo que arreglarlo todo?','Quizá alguien pueda ayudarme a hablar con ellos.']},
 {p:[15,1,15],name:'Reloj detenido',text:'Las 8:43. Alex piensa que el tiempo se queda quieto cuando escucha discutir a sus padres.',extra:['Siempre miro el reloj cuando empiezan.','Me gustaría que esta noche fuera diferente.']},
-{p:[9,1,9],name:'Una carta',text:'«Alex: no tienes que elegir un lado. No es tu trabajo mantener la paz de esta casa».',extra:['Tal vez necesitaba leer esto desde hace mucho tiempo.','Puedo querer a los dos sin tener que escoger entre ellos.']}
+{p:[9,1,9],name:'Una carta',text:'«Alex: no tienes que elegir un lado. No es tu trabajo mantener la paz de esta casa».',extra:['Tal vez necesitaba leer esto desde hace mucho tiempo.','Puedo querer a los dos sin tener que escoger entre ellos.']},
+{p:[6.5,1,4.8],name:'Receta de panqueques',text:'Una receta escrita a mano con pequeñas manchas de harina. Alex recuerda una mañana en la que prepararon panqueques juntos y la cocina se llenó de risas. No significa que todo esté bien ahora, pero ese momento también fue real.',extra:['Habíamos prometido repetirlo algún domingo.','Puedo guardar este recuerdo sin sentir que tengo que hacer que todo vuelva a ser igual.']}
 ];
 function showMessage(t,ms=3500){$('message').textContent=tr(t);$('message').style.opacity=1;clearTimeout(showMessage.t);showMessage.t=setTimeout(()=>$('message').style.opacity=0,ms)}
-function setObjective(){ $('progress').textContent=(language==='en'?'TASKS':language==='fr'?'MISSIONS':'MISIONES')+': '+found+' / 8';
- $('objective').textContent=found<3?(language==='en'?'Complete the first tasks: find the keys, bathroom note and phone.':language==='fr'?'Termine les premières missions : trouve les clés, la note de la salle de bain et le téléphone.':'Completa las primeras misiones: encuentra las llaves, la nota del baño y el teléfono.')+' ('+found+'/3).':found<8?tr('Encuentra los recuerdos escondidos. Explora cada habitación.')+' ('+(found-3)+'/5).':phase===1?tr('Vuelve al centro de la casa.'):tr('Ve hacia la puerta principal y sal de la casa.');$('objective').style.opacity=1}
+function setObjective(){ $('progress').textContent=(language==='en'?'TASKS':language==='fr'?'MISSIONS':'MISIONES')+': '+found+' / 9';
+ $('objective').textContent=found<3?(language==='en'?'Complete the first tasks: find the keys, bathroom note and phone.':language==='fr'?'Termine les premières missions : trouve les clés, la note de la salle de bain et le téléphone.':'Completa las primeras misiones: encuentra las llaves, la nota del baño y el teléfono.')+' ('+found+'/3).':found<9?tr('Encuentra los recuerdos escondidos. Explora cada habitación.')+' ('+(found-3)+'/6).':phase===1?tr('Vuelve al centro de la casa.'):tr('Ve hacia la puerta principal y sal de la casa.');$('objective').style.opacity=1}
 function say(who,lines,cb){dialogs=lines.map(text=>({who,text:tr(text)}));after=cb||null;nextLine()}
 function nextLine(){if(!dialogs.length){$('dialog').style.display='none';let cb=after;after=null;if(cb)cb();return}let d=dialogs.shift();$('speaker').textContent=d.who;$('line').textContent=d.text;$('dialog').style.display='flex'}
 $('next').onclick=nextLine;
@@ -614,9 +780,29 @@ function interact(){
  }
  let near=null,dist=1.9;
  for(let it of items){if(it.got)continue;let dx=it.p[0]-pos[0],dz=it.p[2]-pos[2],d=Math.hypot(dx,dz);let facing=(dx*Math.cos(yaw)+dz*Math.sin(yaw))/(d||1);if(d<dist&&facing>-.05){dist=d;near=it}}
- if(near){near.got=true;found++;if(found===8)phase=1;showMessage(tr(near.name)+' · '+(language==='en'?'memory found':language==='fr'?'souvenir trouvé':'recuerdo encontrado'),1800);say('ALEX',[near.text,...(near.extra||[])],()=>{setObjective();if(found===2||found===4)scare()});return}
- if(found===8&&phase===1&&Math.hypot(pos[0]-9,pos[2]-9)<3){
-   say('ALEX',['No puedo hacer que dejen de discutir.','Pero puedo pedir ayuda y encontrar un lugar tranquilo para hablar.','No es mi culpa. No tengo que solucionar los problemas de los adultos.','He encontrado cinco recuerdos, pero no tengo que quedarme atrapado en ellos.','Voy a ir a la puerta principal. Puedo salir, respirar y hablar con alguien de confianza.'],()=>{
+ if(near){near.got=true;found++;if(found===9)phase=1;showMessage(tr(near.name)+' · '+(language==='en'?'memory found':language==='fr'?'souvenir trouvé':'recuerdo encontrado'),1800);
+   if(found===3){
+     say('ALEX',[near.text,...(near.extra||[])],()=>{
+       setObjective();
+       say('FRANCO',['¡Alex! ¡Sé que estás por aquí!'],()=>{
+         fatherActive=true;fatherPos=[9,3.7];fatherNext=[9,3.7];fatherPathTimer=0;$('chaseWarning').style.display='block';
+         showMessage(tr('Franco empieza a recorrer la casa. Camina despacio; mantén la calma y sigue buscando.'),5200);
+       });
+     });
+   }else{
+     say('ALEX',[near.text,...(near.extra||[])],()=>{
+       setObjective();
+       if(found===4)showMessage(tr('Los pasos de Franco se acercan por el pasillo.'),2800);
+       if(found===6)showMessage(tr('La luz estaba apagada. Quizá papá se confundió…'),3000);
+       if(found===8)showMessage(tr('No tienes que demostrar que eres inocente para merecer tranquilidad.'),3500);
+       if(found===2||found===4)scare();
+     });
+   }
+   return
+ }
+ if(found===9&&phase===1&&Math.hypot(pos[0]-9,pos[2]-9)<3){
+   fatherActive=false;$('chaseWarning').style.display='none';
+   say('ALEX',['No puedo hacer que dejen de discutir.','Pero puedo pedir ayuda y encontrar un lugar tranquilo para hablar.','No es mi culpa. No tengo que solucionar los problemas de los adultos.','He encontrado seis recuerdos, pero no tengo que quedarme atrapado en ellos.','Voy a ir a la puerta principal. Puedo salir, respirar y hablar con alguien de confianza.'],()=>{
      phase=2;setObjective();showMessage('La cerradura de la puerta principal hace clic.',3500);
    });
  }
@@ -640,7 +826,15 @@ function beginGame(){
  started=true;last=performance.now();
  if(!isTouchMode()&&canvas.requestPointerLock){try{const lockResult=canvas.requestPointerLock();if(lockResult&&typeof lockResult.catch==='function')lockResult.catch(()=>{locked=false;showMessage('No se pudo bloquear el ratón. Mantén clic izquierdo y arrastra para mirar.',3500)})}catch(err){locked=false}}
  setObjective();showMessage('Franco y Amnoris están discutiendo en otra habitación. Alex quiere que esta noche termine.',5000);
- say('ALEX',['Son las 8:43. Otra vez están discutiendo.','Voy a buscar mis cosas… quizá encuentre algo que me ayude a entender lo que siento.']);requestAnimationFrame(loop)
+ say('ALEX',['Son las 8:43. Otra vez están discutiendo. ¿Qué hice ahora?','Voy a buscar mis cosas… quizá encuentre algo que me ayude a entender lo que siento.'],()=>{
+   say('FRANCO',['¡Alex! ¡La luz del pasillo sigue encendida!'],()=>{
+     say('ALEX',['Pero yo la apagué. No hice nada…'],()=>{
+       say('AMNORIS',['Franco, es solo una luz. Alex no ha hecho nada malo.'],()=>{
+         say('FRANCO',['¡No quiero excusas! ¡Ven aquí!'],()=>showMessage('La discusión continúa en otra habitación…',3500));
+       });
+     });
+   });
+ });requestAnimationFrame(loop)
 }
 $('start').onclick=start;$('controls').onclick=()=>{$('menu').style.display='none';$('help').style.display='flex'};$('back').onclick=()=>{$('help').style.display='none';$('menu').style.display='flex'};
 $('language').addEventListener('change',applyLanguage);
@@ -648,7 +842,7 @@ $('deviceMode').addEventListener('change',applyDeviceMode);
 try{$('deviceMode').value=localStorage.getItem('laCasaDeviceMode')||'auto'}catch(e){}
 $('deviceMode').addEventListener('change',()=>{try{localStorage.setItem('laCasaDeviceMode',$('deviceMode').value)}catch(e){}});
 applyDeviceMode();
-$('restart').onclick=()=>location.reload();
+$('restart').onclick=()=>location.reload();$('caught-retry').onclick=()=>location.reload();
 applyLanguage();
 addEventListener('keydown',e=>{
   const key=e.key.toLowerCase();
@@ -663,7 +857,7 @@ addEventListener('keydown',e=>{
 });addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 function hasNearbyTarget(){
  if(phase===2&&Math.hypot(pos[0]-9,pos[2]-17.0)<2.7)return true;
- if(found===8&&phase===1&&Math.hypot(pos[0]-9,pos[2]-9)<3)return true;
+ if(found===9&&phase===1&&Math.hypot(pos[0]-9,pos[2]-9)<3)return true;
  return items.some(it=>!it.got&&Math.hypot(it.p[0]-pos[0],it.p[2]-pos[2])<1.9);
 }
 canvas.addEventListener('click',()=>{
@@ -725,9 +919,32 @@ addEventListener('pointermove',e=>{
 });
 addEventListener('pointerup',e=>{if(drag&&drag.id===e.pointerId)drag=null});
 addEventListener('pointercancel',e=>{if(drag&&drag.id===e.pointerId)drag=null});
-function blocked(x,z){if(x<.7||x>17.3||z<.7||z>17.3)return true;const walls=[{x:13.0,z:6.7,hx:.22,hz:1.05},{x:15.3,z:6.7,hx:2.25,hz:.22},{x:5.9,z:3.5,hx:.22,hz:2.9},{x:5.9,z:13.9,hx:.22,hz:2.9},{x:12.1,z:3.5,hx:.22,hz:2.9},{x:12.1,z:13.9,hx:.22,hz:2.9},{x:9,z:5.9,hx:2.95,hz:.22},{x:9,z:12.1,hx:2.95,hz:.22}];return walls.some(w=>Math.abs(x-w.x)<w.hx+.22&&Math.abs(z-w.z)<w.hz+.22)}
-function render(t){let dpr=Math.min(devicePixelRatio||1,1.7),w=Math.floor(innerWidth*dpr),h=Math.floor(innerHeight*dpr);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}gl.enable(gl.DEPTH_TEST);gl.clearColor(.015,.018,.027,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);let vp=mul(perspective(72*Math.PI/180,w/h,.08,55),view(pos,yaw,pitch));gl.uniformMatrix4fv(loc.vp,false,vp);gl.uniform3fv(loc.cam,new Float32Array(pos));gl.uniform1f(loc.time,t);gl.uniform3fv(loc.forward,new Float32Array([Math.cos(yaw)*Math.cos(pitch),Math.sin(pitch),Math.sin(yaw)*Math.cos(pitch)]));gl.uniform1f(loc.flashOn,flashlightOn?1.0:0.0);gl.drawArrays(gl.TRIANGLES,0,vertices.length/3);
- gl.uniformMatrix4fv(loc.model,false,ident)}
+function blocked(x,z){if(x<.7||x>17.3||z<.7||z>17.3)return true;const walls=[{x:13.0,z:6.7,hx:.22,hz:1.05},{x:15.3,z:6.7,hx:2.25,hz:.22},{x:5.9,z:3.5,hx:.22,hz:2.9},{x:5.9,z:11.8,hx:.22,hz:.7},{x:5.9,z:15.6,hx:.22,hz:1.2},{x:12.1,z:3.5,hx:.22,hz:2.9},{x:12.1,z:13.9,hx:.22,hz:2.9},{x:9,z:5.9,hx:2.95,hz:.22},{x:7.0,z:12.1,hx:.95,hz:.22},{x:11.0,z:12.1,hx:.95,hz:.22}];return walls.some(w=>Math.abs(x-w.x)<w.hx+.22&&Math.abs(z-w.z)<w.hz+.22)}
+function updateFather(dt){
+ if(!fatherActive||phase>=2)return;
+ fatherPathTimer-=dt;fatherMessageTimer-=dt;
+ const dx=pos[0]-fatherPos[0],dz=pos[2]-fatherPos[1],distance=Math.hypot(dx,dz);
+ // Recalcula una ruta por las aberturas reales de la casa para evitar atravesar paredes.
+ if(fatherPathTimer<=0){
+   fatherPathTimer=.55;
+   const step=.5,base=.9,N=33;
+   const cell=(v)=>Math.max(0,Math.min(N-1,Math.round((v-base)/step)));
+   const sx=cell(fatherPos[0]),sz=cell(fatherPos[1]),tx=cell(pos[0]),tz=cell(pos[2]);
+   const start=sz*N+sx,target=tz*N+tx,queue=[start],prev=new Int32Array(N*N);prev.fill(-1);prev[start]=start;
+   let qi=0,dirs=[[1,0],[-1,0],[0,1],[0,-1]];
+   while(qi<queue.length&&prev[target]===-1){const cur=queue[qi++],cx=cur%N,cz=Math.floor(cur/N);for(const [ox,oz] of dirs){const nx=cx+ox,nz=cz+oz;if(nx<0||nz<0||nx>=N||nz>=N)continue;const ni=nz*N+nx;if(prev[ni]!==-1)continue;const wx=base+nx*step,wz=base+nz*step;if(blocked(wx,wz))continue;prev[ni]=cur;queue.push(ni);}}
+   if(prev[target]!==-1&&target!==start){let cur=target;while(prev[cur]!==start&&prev[cur]!==cur&&prev[cur]!==-1)cur=prev[cur];fatherNext=[base+(cur%N)*step,base+Math.floor(cur/N)*step];}
+   else fatherNext=[pos[0],pos[2]];
+ }
+ // Franco sigue al jugador por las aberturas y puede alcanzarlo si se acerca demasiado.
+ if(distance>1.05){let vx=fatherNext[0]-fatherPos[0],vz=fatherNext[1]-fatherPos[1],len=Math.hypot(vx,vz);if(len<.08){vx=dx;vz=dz;len=Math.hypot(vx,vz)}if(len>.001){const speed=1.32,step=Math.min(len,speed*dt),nx=fatherPos[0]+vx/len*step,nz=fatherPos[1]+vz/len*step;if(!blocked(nx,fatherPos[1]))fatherPos[0]=nx;if(!blocked(fatherPos[0],nz))fatherPos[1]=nz;}}
+ const remaining=Math.hypot(pos[0]-fatherPos[0],pos[2]-fatherPos[1]);
+ if(remaining<1.12){fatherActive=false;started=false;$('chaseWarning').style.display='none';$('caught').style.display='flex';if(document.exitPointerLock)document.exitPointerLock();return;}
+ if(distance<4.2&&fatherMessageTimer<=0){fatherMessageTimer=13;showMessage(tr('Los pasos de Franco se acercan por el pasillo.'),2200)}
+}
+function render(t){let dpr=Math.min(devicePixelRatio||1,1.7),w=Math.floor(innerWidth*dpr),h=Math.floor(innerHeight*dpr);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}gl.enable(gl.DEPTH_TEST);gl.clearColor(.015,.018,.027,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);let vp=mul(perspective(72*Math.PI/180,w/h,.08,55),view(pos,yaw,pitch));gl.uniformMatrix4fv(loc.vp,false,vp);gl.uniform3fv(loc.cam,new Float32Array(pos));gl.uniform1f(loc.time,t);gl.uniform3fv(loc.forward,new Float32Array([Math.cos(yaw)*Math.cos(pitch),Math.sin(pitch),Math.sin(yaw)*Math.cos(pitch)]));gl.uniform1f(loc.flashOn,flashlightOn?1.0:0.0);bindWorldBuffers();gl.uniformMatrix4fv(loc.model,false,ident);gl.drawArrays(gl.TRIANGLES,0,vertices.length/3);
+ if(fatherActive){bindFatherBuffers();const m=new Float32Array(ident);m[12]=fatherPos[0];m[13]=0;m[14]=fatherPos[1];gl.uniformMatrix4fv(loc.model,false,m);gl.drawArrays(gl.TRIANGLES,0,fatherCount);}
+ gl.uniformMatrix4fv(loc.model,false,ident);bindWorldBuffers()}
 function loop(now){if(!started)return;let dt=Math.min((now-last)/1000,.05);last=now;elapsed+=dt;let yawDelta=Math.atan2(Math.sin(yawTarget-yaw),Math.cos(yawTarget-yaw));yaw+=yawDelta*Math.min(1,dt*13);pitch+=(pitchTarget-pitch)*Math.min(1,dt*13);let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-joy.y,s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x;let mag=Math.hypot(f,s);if(mag>1){f/=mag;s/=mag}let moving=mag>.08;let wantsRun=(keys.shift||sprintTouch)&&moving&&stamina>1;let speed=wantsRun?4.15:2.5;if(wantsRun)stamina=Math.max(0,stamina-dt*23);else stamina=Math.min(100,stamina+dt*(moving?8:15));updateStaminaUI();let nx=pos[0]+(Math.cos(yaw)*f+Math.cos(yaw+Math.PI/2)*s)*dt*speed,nz=pos[2]+(Math.sin(yaw)*f+Math.sin(yaw+Math.PI/2)*s)*dt*speed;if(!blocked(nx,pos[2]))pos[0]=nx;if(!blocked(pos[0],nz))pos[2]=nz;let moved=Math.hypot(nx-pos[0],nz-pos[2]);if(moving){stepDistance+=dt*(wantsRun?8.2:5.2);if(stepDistance>(wantsRun?.29:.48)){footstep(wantsRun);stepDistance=0}}else stepDistance=0;
  let near=items.find(it=>!it.got&&Math.hypot(it.p[0]-pos[0],it.p[2]-pos[2])<1.8);
  let doorNear=phase===2&&Math.hypot(pos[0]-9,pos[2]-17.0)<2.7;
@@ -737,7 +954,7 @@ function loop(now){if(!started)return;let dt=Math.min((now-last)/1000,.05);last=
  $('clock').textContent=(language==='en'?'NIGHT 1':language==='fr'?'NUIT 1':'NOCHE 1')+' · '+(elapsed<80?'8:43 PM':elapsed<180?'8:44 PM':elapsed<300?'8:45 PM':'8:46 PM');
  if(elapsed>60&&elapsed<61)showMessage('Desde el comedor: «¡No me estás escuchando!»',3500);if(elapsed>140&&elapsed<141)scare();if(elapsed>250&&elapsed<251)showMessage('Un susurro parece pronunciar tu nombre…',3000);
  
- render(elapsed);requestAnimationFrame(loop)}
+ updateFather(dt);render(elapsed);requestAnimationFrame(loop)}
 function resize(){if(gl)gl.viewport(0,0,canvas.width,canvas.height)}addEventListener('resize',resize);
 })();
 </script></body></html>
