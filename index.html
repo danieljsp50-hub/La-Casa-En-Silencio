@@ -217,17 +217,55 @@ p{font-size:18px;line-height:1.6;color:#d0c7be}button{pointer-events:auto;backgr
 #flashBtn{display:none}
 @media(max-width:700px){#flashBtn{display:block}}
 
+
+/* PRESENTACIÓN DE DEMO Y ACABADO GENERAL */
+.demo-banner{
+  display:flex;align-items:center;gap:12px;padding:13px 15px;margin:0 0 18px;
+  border:1px solid rgba(221,164,126,.58);
+  background:linear-gradient(100deg,rgba(104,53,43,.42),rgba(26,22,24,.82));
+  box-shadow:inset 3px 0 0 #d49b78,0 8px 24px #0005;
+}
+.demo-stamp{
+  flex:0 0 auto;padding:7px 9px;border:1px solid #d9a17e;color:#f0c5a8;
+  font: bold 10px Arial;letter-spacing:2px;background:#3c2425;
+}
+.demo-copy{font:12px/1.5 Arial;color:#e2d5cc}
+.demo-copy strong{color:#f0c4a8}
+.demo-copy a{color:#f0c4a8;text-decoration:underline;text-underline-offset:3px}
+.build-line{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:14px;padding-top:10px;border-top:1px solid #ffffff20;
+  color:#96877f;font:9px Arial;letter-spacing:1.4px}
+.menu-title{ text-shadow:0 5px 35px #c18b7e45,0 0 2px #fff }
+#start,#controls,#back,#next{min-height:46px;touch-action:manipulation}
+button{cursor:pointer;transition:filter .15s,transform .15s,background .15s}
+button:active{transform:scale(.98);filter:brightness(1.15)}
+@media(max-width:700px){
+ .demo-banner{align-items:flex-start;padding:11px;margin-bottom:13px;gap:9px}
+ .demo-stamp{font-size:9px;letter-spacing:1px;padding:7px}
+ .demo-copy{font-size:11px;line-height:1.45}
+ .build-line{font-size:8px}
+ #start,#controls{width:100%;margin:5px 0}
+}
+
 </style></head><body>
 <canvas id="world"></canvas>
 <div id="hud"><div id="top"><span>LA CASA EN SILENCIO</span><span id="clock">NOCHE 1 · 8:43 PM</span></div><div id="objective"></div><div id="progress">RECUERDOS: 0 / 5</div><div id="stamina"><span id="staminaLabel">RESISTENCIA</span><div id="staminaTrack"><div id="staminaFill"></div></div></div><div id="dot"></div><div id="prompt"></div><div id="message"></div><div id="lampStatus" class="off">LINTERNA [F] · APAGADA</div><div id="vignette"></div></div>
 <div id="mobile"><div id="stick"><div id="nub"></div></div><button id="use" aria-label="Interactuar">E<br><small>USAR</small></button><button id="sprintBtn" aria-label="Mantener para correr">CORRER</button><button id="flashBtn" aria-label="Encender o apagar linterna">LUZ</button></div><div id="flash"></div>
-<div class="overlay" id="menu"><div class="panel"><div class="menu-cinematic" aria-label="Escenas ilustradas de la casa">
+<div class="overlay" id="menu"><div class="panel">
+<div class="demo-banner">
+  <span class="demo-stamp">VERSIÓN DEMO</span>
+  <div class="demo-copy"><strong>Estás probando una versión de desarrollo.</strong>
+  Puede contener errores, fallos visuales o problemas de rendimiento.
+  Si encuentras algún inconveniente, notifícamelo por Discord:
+  <a href="https://discord.com/" target="_blank" rel="noopener">daniel_comesback</a>.</div>
+</div>
+<div class="menu-cinematic" aria-label="Escenas ilustradas de la casa">
 <div class="scene scene-main"><span class="scene-label">LA CASA · 08:43 PM</span></div>
 <div class="scene scene-hall"><span class="scene-label">EL PASILLO</span></div>
 <div class="scene scene-room"><span class="scene-label">RECUERDOS</span></div>
 </div><div class="menu-tagline">NO TODAS LAS PUERTAS QUIEREN ABRIRSE</div>
-<div class="menu-grid"><div class="menu-copy"><div class="kicker">Una experiencia narrativa · Terror psicológico 3D</div><div class="menu-meta">ARCHIVO 08:43 PM &nbsp; / &nbsp; NOCHE 01</div><h1 class="menu-title">LA CASA<br>EN SILENCIO</h1><div class="menu-rule"></div><p>Eres Alex. Son las 8:43 de la noche. Franco y Amnoris vuelven a discutir, y la casa parece guardar cada palabra.</p><p style="font-size:15px">Explora las habitaciones, encuentra cinco recuerdos y descubre una verdad que Alex necesita escuchar.</p><button id="start">Entrar en la casa</button><button class="secondary" id="controls">Controles</button><div class="note">WASD: caminar · SHIFT: correr (consume resistencia) · Ratón bloqueado: mirar · E: interactuar · F: linterna.<br>En móvil: joystick para caminar y desliza para mirar.</div></div><aside class="menu-side"><div class="kicker">Antes de comenzar</div><div class="warning"><strong>ADVERTENCIAS DE CONTENIDO</strong><p>Esta historia ficticia incluye discusiones familiares, tensión emocional, ambientes oscuros, sonidos repentinos y sustos breves. No contiene violencia gráfica.</p></div><div class="warning"><strong>CUIDADO Y ACCESIBILIDAD</strong><p>Si algo te incomoda, pausa o sal del juego. Puedes activar el modo de sensibilidad visual reducida antes de empezar.</p></div><div class="access-row"><label for="safeMode"><b>Modo sin destellos</b><br><span style="color:#aaa;font-size:11px">Reduce flashes, sacudidas y efectos repentinos.</span></label><label class="switch"><input id="safeMode" type="checkbox" checked><span></span></label></div><div class="note">Recomendación: juega con el brillo cómodo y volumen moderado. Duración estimada: 10–12 minutos.</div></aside></div></div></div>
-<div class="overlay" id="help" style="display:none"><div class="panel"><div class="kicker">Controles</div><h1 style="font-size:48px">MIRA A TU<br>ALREDEDOR</h1><p>En computadora, al entrar se bloquea el ratón y el cursor se oculta: mueve el ratón para mirar; el punto del centro indica hacia dónde mira la cámara. Pulsa ESC para liberar el ratón. Si el navegador no permite bloquearlo, mantén clic izquierdo y arrastra. Usa WASD para caminar, SHIFT para correr (la resistencia se recupera al descansar), E para interactuar y F para la linterna.<br><br>En móvil, mueve el joystick izquierdo, desliza el lado derecho para girar suavemente y toca el indicador de linterna para encenderla o apagarla.</p><button id="back">Volver</button></div></div>
+<div class="menu-grid"><div class="menu-copy"><div class="kicker">Una experiencia narrativa · Terror psicológico 3D</div><div class="menu-meta">ARCHIVO 08:43 PM &nbsp; / &nbsp; NOCHE 01</div><h1 class="menu-title">LA CASA<br>EN SILENCIO</h1><div class="menu-rule"></div><p>Eres Alex. Son las 8:43 de la noche. Franco y Amnoris vuelven a discutir, y la casa parece guardar cada palabra.</p><p style="font-size:15px">Explora las habitaciones, encuentra cinco recuerdos y descubre una verdad que Alex necesita escuchar.</p><button id="start">Entrar en la casa</button><button class="secondary" id="controls">Controles</button><div class="note">WASD: caminar · SHIFT: correr (consume resistencia) · Ratón bloqueado: mirar · E: interactuar · F: linterna.<br>En móvil: joystick para caminar · mantén CORRER · toca LUZ · desliza para mirar.</div></div><aside class="menu-side"><div class="kicker">Antes de comenzar</div><div class="warning"><strong>ADVERTENCIAS DE CONTENIDO</strong><p>Esta historia ficticia incluye discusiones familiares, tensión emocional, ambientes oscuros, sonidos repentinos y sustos breves. No contiene violencia gráfica.</p></div><div class="warning"><strong>CUIDADO Y ACCESIBILIDAD</strong><p>Si algo te incomoda, pausa o sal del juego. Puedes activar el modo de sensibilidad visual reducida antes de empezar.</p></div><div class="access-row"><label for="safeMode"><b>Modo sin destellos</b><br><span style="color:#aaa;font-size:11px">Reduce flashes, sacudidas y efectos repentinos.</span></label><label class="switch"><input id="safeMode" type="checkbox" checked><span></span></label></div><div class="note">Recomendación: juega con el brillo cómodo y volumen moderado. Duración estimada: 10–12 minutos.</div><div class="build-line"><span>BUILD DE PRUEBA · DEMO</span><span>GRACIAS POR JUGAR</span></div></aside></div></div></div>
+<div class="overlay" id="help" style="display:none"><div class="panel"><div class="kicker">Controles</div><h1 style="font-size:48px">MIRA A TU<br>ALREDEDOR</h1><p>En computadora, al entrar se bloquea el ratón y el cursor se oculta: mueve el ratón para mirar; el punto del centro indica hacia dónde mira la cámara. Pulsa ESC para liberar el ratón. Si el navegador no permite bloquearlo, mantén clic izquierdo y arrastra. Usa WASD para caminar, SHIFT para correr (la resistencia se recupera al descansar), E para interactuar y F para la linterna.<br><br>En móvil, usa el joystick izquierdo para caminar, mantén CORRER para correr, desliza la zona derecha para mirar, toca LUZ para encender o apagar la linterna y pulsa USAR cuando aparezca una interacción.</p><button id="back">Volver</button></div></div>
 <div id="dialog"><div class="panel"><div id="speaker">ALEX</div><p id="line"></p><button id="next">Continuar</button></div></div>
 <script>
 (()=> {
