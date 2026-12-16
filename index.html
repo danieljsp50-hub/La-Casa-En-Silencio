@@ -717,6 +717,7 @@ sphere(6.83,1.12,4.8,.13,.035,.12,[.72,.48,.27]);sphere(6.83,1.16,4.8,.095,.018,
 // Modelo 3D móvil de Franco: silueta humana reconocible con ropa oscura y rostro.
 const fatherStart=vertices.length/3;
 cube(0,.18,0,.25,.36,.28,[.12,.105,.10]); // zapatos
+cube(-.19,.48,0,.23,.62,.25,[.29,.22,.19]);cube(.19,.48,0,.23,.62,.25,[.29,.22,.19]); // piernas articulables
 cube(0,.98,0,.76,1.02,.43,[.43,.32,.27]); // torso/chaqueta
 cube(0,.43,0,.70,.20,.42,[.23,.18,.16]);
 cube(0,.98,-.222,.19,.62,.025,[.66,.57,.47]); // detalle frontal de la camisa
@@ -731,7 +732,8 @@ const data=new Float32Array(vertices.length+normals.length+colors.length+glows.l
 const buffers=[vertices,normals,colors,glows].map(arr=>{let b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);return b});
 function attr(buffer,loc,size){gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,size,gl.FLOAT,false,0,0)}
 attr(buffers[0],loc.pos,3);attr(buffers[1],loc.nor,3);attr(buffers[2],loc.col,3);attr(buffers[3],loc.glow,1);
-const fatherBuffers=[fatherGeometry.v, fatherGeometry.n, fatherGeometry.c, fatherGeometry.g].map(arr=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);return b});
+const fatherBaseVertices=new Float32Array(fatherGeometry.v);
+const fatherBuffers=[fatherGeometry.v, fatherGeometry.n, fatherGeometry.c, fatherGeometry.g].map((arr,i)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),i===0?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);return b});
 function bindFatherBuffers(){attr(fatherBuffers[0],loc.pos,3);attr(fatherBuffers[1],loc.nor,3);attr(fatherBuffers[2],loc.col,3);attr(fatherBuffers[3],loc.glow,1)}
 function bindWorldBuffers(){attr(buffers[0],loc.pos,3);attr(buffers[1],loc.nor,3);attr(buffers[2],loc.col,3);attr(buffers[3],loc.glow,1)}
 
@@ -740,7 +742,7 @@ function perspective(fov,aspect,near,far){let f=1/Math.tan(fov/2),nf=1/(near-far
 function view(pos,yaw,pitch){let fx=Math.cos(yaw)*Math.cos(pitch),fy=Math.sin(pitch),fz=Math.sin(yaw)*Math.cos(pitch);let zx=-fx,zy=-fy,zz=-fz;let xx=zz,xy=0,xz=-zx;let ll=Math.hypot(xx,xz)||1;xx/=ll;xz/=ll;let yx=zy*xz-zz*xy,yy=zz*xx-zx*xz,yz=zx*xy-zy*xx;let m=new Float32Array(16);m[0]=xx;m[1]=yx;m[2]=zx;m[3]=0;m[4]=xy;m[5]=yy;m[6]=zy;m[7]=0;m[8]=xz;m[9]=yz;m[10]=zz;m[11]=0;m[12]=-(xx*pos[0]+xy*pos[1]+xz*pos[2]);m[13]=-(yx*pos[0]+yy*pos[1]+yz*pos[2]);m[14]=-(zx*pos[0]+zy*pos[1]+zz*pos[2]);m[15]=1;return m}
 function mul(a,b){let o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o}
 let pos=[9,1.65,8],yaw=-Math.PI/2,pitch=0,yawTarget=-Math.PI/2,pitchTarget=0,keys={},locked=false,started=false,last=0,elapsed=0,found=0,phase=0,scareTime=0,joy={x:0,y:0},drag=null,dialogs=[],after=null;
-let fatherActive=false,fatherPos=[7.5,6.5],fatherNext=[7.5,6.5],fatherPathTimer=0,fatherMessageTimer=0;
+let fatherActive=false,fatherPos=[7.5,6.5],fatherNext=[7.5,6.5],fatherPathTimer=0,fatherMessageTimer=0,fatherYaw=0;
 let reducedVisuals=true;
 let flashlightOn=true;
 let stamina=100, sprintTouch=false, crouched=false, audioCtx=null, stepDistance=0, wasMoving=false, patrolTimer=0, patrolTarget=[9,3.7];
@@ -951,7 +953,7 @@ function updateFather(dt){
    else fatherNext=[target[0],target[1]];
  }
  const vx=fatherNext[0]-fatherPos[0],vz=fatherNext[1]-fatherPos[1],len=Math.hypot(vx,vz);
- if(len>.08){const speed=crouched?.62:1.32,step=Math.min(len,speed*dt),nx=fatherPos[0]+vx/len*step,nz=fatherPos[1]+vz/len*step;if(!blocked(nx,fatherPos[1]))fatherPos[0]=nx;if(!blocked(fatherPos[0],nz))fatherPos[1]=nz;}
+ if(len>.08){const speed=crouched?.62:1.32,step=Math.min(len,speed*dt),nx=fatherPos[0]+vx/len*step,nz=fatherPos[1]+vz/len*step;if(!blocked(nx,fatherPos[1]))fatherPos[0]=nx;if(!blocked(fatherPos[0],nz))fatherPos[1]=nz;const desired=Math.atan2(-vx,-vz),turn=Math.atan2(Math.sin(desired-fatherYaw),Math.cos(desired-fatherYaw));fatherYaw+=turn*Math.min(1,dt*5.5);}
  // Si Alex está agachado, Franco nunca lo persigue ni activa el final de captura.
  if(crouched)return;
  const remaining=Math.hypot(pos[0]-fatherPos[0],pos[2]-fatherPos[1]);
@@ -959,7 +961,19 @@ function updateFather(dt){
  if(distance<4.2&&fatherMessageTimer<=0){fatherMessageTimer=13;showMessage(tr('Los pasos de Franco se acercan por el pasillo.'),2200)}
 }
 function render(t){let dpr=Math.min(devicePixelRatio||1,1.7),w=Math.floor(innerWidth*dpr),h=Math.floor(innerHeight*dpr);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}gl.enable(gl.DEPTH_TEST);gl.clearColor(.015,.018,.027,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);let vp=mul(perspective(72*Math.PI/180,w/h,.08,55),view(pos,yaw,pitch));gl.uniformMatrix4fv(loc.vp,false,vp);gl.uniform3fv(loc.cam,new Float32Array(pos));gl.uniform1f(loc.time,t);gl.uniform3fv(loc.forward,new Float32Array([Math.cos(yaw)*Math.cos(pitch),Math.sin(pitch),Math.sin(yaw)*Math.cos(pitch)]));gl.uniform1f(loc.flashOn,flashlightOn?1.0:0.0);bindWorldBuffers();gl.uniformMatrix4fv(loc.model,false,ident);gl.drawArrays(gl.TRIANGLES,0,vertices.length/3);
- if(fatherActive){bindFatherBuffers();const m=new Float32Array(ident);m[12]=fatherPos[0];m[13]=0;m[14]=fatherPos[1];gl.uniformMatrix4fv(loc.model,false,m);gl.drawArrays(gl.TRIANGLES,0,fatherCount);}
+ if(fatherActive){
+   // Animación procedural: balanceo del torso, respiración y brazos/piernas alternados.
+   const walk=Math.sin(t*8.5), armSwing=walk*.34, legSwing=-walk*.28, breath=1+Math.sin(t*2.1)*.012;
+   const animated=new Float32Array(fatherBaseVertices);
+   for(let i=0;i<animated.length;i+=3){let x=fatherBaseVertices[i],y=fatherBaseVertices[i+1],z=fatherBaseVertices[i+2];
+     const isArm=Math.abs(x)>.32&&y>.34&&y<1.52;
+     const isLeg=Math.abs(x)>.07&&Math.abs(x)<.34&&y>.12&&y<.82;
+     if(isArm||isLeg){const side=x<0?-1:1,angle=isArm?side*armSwing:side*legSwing,pivotY=isArm?1.43:.78,pivotX=isArm?side*.45:side*.19,dy=y-pivotY,dx=x-pivotX,c=Math.cos(angle),sn=Math.sin(angle);animated[i]=pivotX+dx*c-dy*sn;animated[i+1]=pivotY+dx*sn+dy*c;}
+     else if(y>.72&&y<1.5){animated[i+1]=.98+(y-.98)*breath+Math.sin(t*4)*.012;}
+   }
+   gl.bindBuffer(gl.ARRAY_BUFFER,fatherBuffers[0]);gl.bufferData(gl.ARRAY_BUFFER,animated,gl.DYNAMIC_DRAW);bindFatherBuffers();
+   const m=new Float32Array(ident),c=Math.cos(fatherYaw),sn=Math.sin(fatherYaw);m[0]=c;m[2]=-sn;m[8]=sn;m[10]=c;m[12]=fatherPos[0];m[13]=Math.abs(Math.sin(t*8.5))*.035;m[14]=fatherPos[1];gl.uniformMatrix4fv(loc.model,false,m);gl.drawArrays(gl.TRIANGLES,0,fatherCount);
+ }
  gl.uniformMatrix4fv(loc.model,false,ident);bindWorldBuffers()}
 function loop(now){if(!started)return;let dt=Math.min((now-last)/1000,.05);last=now;elapsed+=dt;let yawDelta=Math.atan2(Math.sin(yawTarget-yaw),Math.cos(yawTarget-yaw));yaw+=yawDelta*Math.min(1,dt*13);pitch+=(pitchTarget-pitch)*Math.min(1,dt*13);let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-joy.y,s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x;let mag=Math.hypot(f,s);if(mag>1){f/=mag;s/=mag}let moving=mag>.08;let wantsRun=!crouched&&(keys.shift||sprintTouch)&&moving&&stamina>1;let speed=crouched?1.05:(wantsRun?4.15:2.5);if(wantsRun)stamina=Math.max(0,stamina-dt*23);else stamina=Math.min(100,stamina+dt*(moving?8:15));updateStaminaUI();let nx=pos[0]+(Math.cos(yaw)*f+Math.cos(yaw+Math.PI/2)*s)*dt*speed,nz=pos[2]+(Math.sin(yaw)*f+Math.sin(yaw+Math.PI/2)*s)*dt*speed;if(!blocked(nx,pos[2]))pos[0]=nx;if(!blocked(pos[0],nz))pos[2]=nz;let moved=Math.hypot(nx-pos[0],nz-pos[2]);if(moving&&!crouched){stepDistance+=dt*(wantsRun?8.2:5.2);if(stepDistance>(wantsRun?.29:.48)){footstep(wantsRun);stepDistance=0}}else stepDistance=0;
  let near=items.find(it=>!it.got&&Math.hypot(it.p[0]-pos[0],it.p[2]-pos[2])<1.8);
