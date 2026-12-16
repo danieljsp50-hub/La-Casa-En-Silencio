@@ -273,24 +273,39 @@ button:active{transform:scale(.98);filter:brightness(1.15)}
 #objective:before{content:'OBJETIVO ACTUAL';display:block;color:#d7a18c;font:bold 10px Arial;letter-spacing:2px;margin-bottom:8px}
 @media(max-width:700px){#objective{top:82px;right:10px;left:auto;transform:none;width:170px;max-width:48vw;padding:10px 11px;font-size:10px;line-height:1.5;background:#090a0ddd}#objective:before{font-size:9px;margin-bottom:4px}#progress{top:35px;left:12px}}
 
+
+#crouchMeter{position:absolute;left:20px;bottom:52px;width:190px;font:10px Arial;letter-spacing:1.4px;color:#ddd;display:none}
+#crouchTrack{height:6px;margin-top:7px;background:#ffffff30;border:1px solid #ffffff40;border-radius:8px;overflow:hidden}
+#crouchFill{height:100%;width:100%;background:linear-gradient(90deg,#829b72,#c4d6a1);transition:width .12s}
+#loading{z-index:30}
+#loading .load-panel{max-width:560px}
+#loading #loading-tip{min-height:0;font:15px/1.65 Arial}
+#loading-track{display:none}
+#menu .panel>div[style*="grid-template-columns"] button{width:100%;margin:7px 0}
+#menu .menu-title{font-size:clamp(52px,9vw,82px)}
+@media(max-width:700px){#crouchMeter{left:18px;bottom:148px;width:142px;font-size:8px}#stamina{bottom:178px}#loading .load-panel{padding:24px 18px}}
 </style></head><body>
-<canvas id="world"></canvas><div id="loading"><div class="load-panel"><div class="kicker">LA CASA EN SILENCIO</div><h2 id="loading-title">CARGANDO...</h2><div id="loading-track"><div id="loading-fill"></div></div><p id="loading-tip">Consejo: Si necesitas ayuda, no dudes en hablar con alguien de confianza.</p></div></div>
-<div id="hud"><div id="top"><span>LA CASA EN SILENCIO</span><span id="clock">NOCHE 1 · 8:43 PM</span></div><div id="objective"></div><div id="progress">MISIONES: 0 / 9</div><div id="stamina"><span id="staminaLabel">RESISTENCIA</span><div id="staminaTrack"><div id="staminaFill"></div></div></div><div id="dot"></div><div id="prompt"></div><div id="message"></div><div id="lampStatus" class="off">LINTERNA [F] · APAGADA</div><div id="vignette"></div></div>
+<canvas id="world"></canvas><div id="loading"><div class="load-panel"><div class="kicker">LA CASA EN SILENCIO</div><h2 id="loading-title">ANTES DE JUGAR</h2><p id="loading-tip">Esta historia incluye discusiones familiares, tensión emocional, ambientes oscuros y sustos breves. No contiene violencia gráfica. Si algo te incomoda, puedes pausar o salir del juego. Juega con volumen moderado.</p><div class="access-row"><label for="dontShowAlerts">No volver a mostrar</label><label class="switch"><input id="dontShowAlerts" type="checkbox"><span></span></label></div><button id="continueAlerts">CONTINUAR</button></div></div>
+<div id="hud"><div id="top"><span>LA CASA EN SILENCIO</span><span id="clock">NOCHE 1 · 8:43 PM</span></div><div id="objective"></div><div id="progress">MISIONES: 0 / 9</div><div id="stamina"><span id="staminaLabel">RESISTENCIA</span><div id="staminaTrack"><div id="staminaFill"></div></div></div><div id="crouchMeter"><span id="crouchLabel">TIEMPO AGACHADO</span><div id="crouchTrack"><div id="crouchFill"></div></div></div><div id="dot"></div><div id="prompt"></div><div id="message"></div><div id="lampStatus" class="off">LINTERNA [F] · APAGADA</div><div id="vignette"></div></div>
 <div id="mobile"><div id="stick"><div id="nub"></div></div><button id="use" aria-label="Interactuar">E<br><small>USAR</small></button><button id="sprintBtn" aria-label="Mantener para correr">CORRER</button><button id="crouchBtn" aria-label="Agacharse">AGACHARSE</button><button id="flashBtn" aria-label="Encender o apagar linterna">LUZ</button></div><div id="chaseWarning" role="status">¡CUIDADO: FRANCO TE PERSIGUE!</div><div class="overlay" id="caught" style="display:none;z-index:12"><div class="panel" style="text-align:center"><div class="kicker" id="caught-kicker">TE ENCONTRÓ</div><h1 class="menu-title" id="caught-title">FRANCO</h1><p id="caught-copy">Franco te encontró. Respira y vuelve a intentarlo.</p><button id="caught-retry">VOLVER A INTENTAR</button></div></div><div id="flash"></div>
-<div class="overlay" id="menu"><div class="panel">
-<div class="demo-banner">
-  <span class="demo-stamp">VERSIÓN DEMO</span>
-  <div class="demo-copy"><strong>Estás probando una versión de desarrollo.</strong>
-  Puede contener errores, fallos visuales o problemas de rendimiento.
-  Si encuentras algún inconveniente, notifícamelo por Discord:
-  <a href="https://discord.gg/MBH9hjv8T" target="_blank" rel="noopener">daniel_comesback</a>.</div>
+<div class="overlay" id="menu"><div class="panel" style="max-width:620px;text-align:center">
+<div class="demo-banner"><span class="demo-stamp">VERSIÓN DEMO</span><div class="demo-copy"><strong>Versión de prueba.</strong> Puede contener errores. Repórtalos en Discord: <a href="https://discord.gg/MBH9hjv8T" target="_blank" rel="noopener">daniel_comesback</a>.</div></div>
+<div class="kicker">UNA EXPERIENCIA DE TERROR PSICOLÓGICO</div>
+<h1 class="menu-title">LA CASA<br>EN SILENCIO</h1>
+<div class="menu-rule"></div>
+<div style="display:grid;grid-template-columns:1fr;max-width:330px;margin:0 auto">
+<button id="start">JUGAR</button><button id="openOptions" class="secondary">OPCIONES</button><button id="exitGame" class="secondary">SALIR</button><a class="menu-discord" href="https://discord.gg/MBH9hjv8T" target="_blank" rel="noopener" style="margin:8px 0">DISCORD</a>
 </div>
-<div class="menu-cinematic" aria-label="Escenas ilustradas de la casa">
-<div class="scene scene-main"><span class="scene-label">LA CASA · 08:43 PM</span></div>
-<div class="scene scene-hall"><span class="scene-label">EL PASILLO</span></div>
-<div class="scene scene-room"><span class="scene-label">RECUERDOS</span></div>
-</div><div class="menu-tagline">NO TODAS LAS PUERTAS QUIEREN ABRIRSE</div>
-<div class="menu-grid"><div class="menu-copy"><div class="kicker">Una experiencia narrativa · Terror psicológico 3D</div><div class="menu-meta">ARCHIVO 08:43 PM &nbsp; / &nbsp; NOCHE 01</div><h1 class="menu-title">LA CASA<br>EN SILENCIO</h1><div class="menu-rule"></div><p>Eres Alex. Son las 8:43 de la noche. Franco y Amnoris vuelven a discutir, y la casa parece guardar cada palabra.</p><p style="font-size:15px">Explora la casa, encuentra seis recuerdos y descubre por qué Franco está enfadado con Alex.</p><button id="start">Entrar en la casa</button><button class="secondary" id="controls">Controles</button><a class="menu-discord" href="https://discord.gg/MBH9hjv8T" target="_blank" rel="noopener">DISCORD OFICIAL ↗</a><label class="language-row">IDIOMA <select id="language"><option value="es">Español</option><option value="en">English</option><option value="fr">Français</option></select></label><label class="language-row" id="deviceRow">DISPOSITIVO <select id="deviceMode"><option value="auto">Automático</option><option value="pc">PC</option><option value="tablet">Tablet / iPad</option></select></label><div class="note">WASD: caminar · SHIFT: correr · C: agacharse (Franco no te oye) · E: interactuar · F: linterna.<br>En móvil: joystick para caminar · CORRER · AGACHARSE · LUZ · desliza para mirar.</div></div><aside class="menu-side"><div class="kicker">Antes de comenzar</div><div class="warning"><strong>ADVERTENCIAS DE CONTENIDO</strong><p>Esta historia ficticia incluye discusiones familiares, tensión emocional, ambientes oscuros, sonidos repentinos y sustos breves. No contiene violencia gráfica.</p></div><div class="warning"><strong>CUIDADO Y ACCESIBILIDAD</strong><p>Si algo te incomoda, pausa o sal del juego. Puedes activar el modo de sensibilidad visual reducida antes de empezar.</p></div><div class="access-row"><label for="safeMode"><b>Modo sin destellos</b><br><span style="color:#aaa;font-size:11px">Reduce flashes, sacudidas y efectos repentinos.</span></label><label class="switch"><input id="safeMode" type="checkbox" checked><span></span></label></div><div class="note">Recomendación: juega con el brillo cómodo y volumen moderado. Duración estimada: 15–20 minutos.</div><div class="build-line"><span>BUILD DE PRUEBA · DEMO</span><span>GRACIAS POR JUGAR</span></div></aside></div></div></div>
+<div class="build-line"><span>BUILD DE PRUEBA · DÍA 3</span><span>GRACIAS POR JUGAR</span></div>
+</div></div>
+<div class="overlay" id="options" style="display:none;z-index:8"><div class="panel" style="max-width:620px">
+<div class="kicker">CONFIGURACIÓN</div><h1 style="font-size:48px">OPCIONES</h1>
+<div class="access-row"><label for="safeMode"><b>Modo sin destellos</b><br><span style="color:#aaa;font-size:11px">Reduce flashes, sacudidas y efectos repentinos.</span></label><label class="switch"><input id="safeMode" type="checkbox" checked><span></span></label></div>
+<label class="language-row">IDIOMA <select id="language"><option value="es">Español</option><option value="en">English</option><option value="fr">Français</option></select></label>
+<label class="language-row" id="deviceRow">DISPOSITIVO <select id="deviceMode"><option value="auto">Automático</option><option value="pc">PC</option><option value="tablet">Tablet / iPad</option></select></label>
+<p class="note">WASD: caminar · SHIFT: correr · C: agacharse · E: interactuar · F: linterna.</p>
+<button id="backOptions" class="secondary">VOLVER</button>
+</div></div>
 <div class="overlay" id="help" style="display:none"><div class="panel"><div class="kicker">Controles</div><h1 style="font-size:48px">MIRA A TU<br>ALREDEDOR</h1><p>En computadora, al entrar se bloquea el ratón y el cursor se oculta: mueve el ratón para mirar; el punto del centro indica hacia dónde mira la cámara. Pulsa ESC para liberar el ratón. Si el navegador no permite bloquearlo, mantén clic izquierdo y arrastra. Usa WASD para caminar, SHIFT para correr, C para agacharte (Franco no oye tus pasos), E para interactuar y F para la linterna.<br><br>En móvil, usa el joystick izquierdo para caminar, mantén CORRER para correr, desliza la zona derecha para mirar, toca LUZ para encender o apagar la linterna y pulsa USAR cuando aparezca una interacción.</p><button id="back">Volver</button></div></div>
 <div id="dialog"><div class="panel"><div id="speaker">ALEX</div><p id="line"></p><button id="next">Continuar</button></div></div>
 <div class="overlay" id="ending" style="display:none;z-index:9"><div class="panel" style="text-align:center"><div class="kicker" id="ending-kicker">FINAL DE LA DEMO</div><h1 class="menu-title" id="ending-title">LA CASA<br>EN SILENCIO</h1><p id="ending-copy">Alex entiende que no tiene que cargar con los problemas de los adultos. La noche no lo cambió todo, pero fue el comienzo de pedir ayuda.</p><div class="menu-rule"></div><p class="note" id="ending-thanks">Gracias por jugar. Esta historia continuará…</p><button id="restart">VOLVER AL MENÚ</button><a class="menu-discord" href="https://discord.gg/MBH9hjv8T" target="_blank" rel="noopener">DISCORD OFICIAL ↗</a></div></div>
@@ -510,7 +525,7 @@ function applyLanguage(){
  const set=(sel,txt)=>{const el=document.querySelector(sel);if(el)el.textContent=txt};
  const loadingTitle=$('#loading-title');if(loadingTitle)loadingTitle.textContent=language==='en'?'LOADING...':language==='fr'?'CHARGEMENT...':'CARGANDO...';
  const chase=$('#chaseWarning');if(chase)chase.textContent=tr('¡CUIDADO: FRANCO TE PERSIGUE!');const ck=$('#caught-kicker');if(ck)ck.textContent=tr('TE ENCONTRÓ');const cc=$('#caught-copy');if(cc)cc.textContent=tr('Franco te encontró. Respira y vuelve a intentarlo.');const cr=$('#caught-retry');if(cr)cr.textContent=tr('VOLVER A INTENTAR');
-  set('#start',tr('Entrar en la casa'));set('#controls',tr('Controles'));set('#back',tr('Volver'));set('#next',tr('Continuar'));
+  set('#start',language==='en'?'PLAY':language==='fr'?'JOUER':'JUGAR');set('#openOptions',language==='en'?'OPTIONS':language==='fr'?'OPTIONS':'OPCIONES');set('#exitGame',language==='en'?'EXIT':language==='fr'?'QUITTER':'SALIR');set('#continueAlerts',language==='en'?'CONTINUE':language==='fr'?'CONTINUER':'CONTINUAR');set('#backOptions',language==='en'?'BACK':language==='fr'?'RETOUR':'VOLVER');set('#back',tr('Volver'));set('#next',tr('Continuar'));
  set('.menu-tagline',language==='en'?'NOT EVERY DOOR WANTS TO OPEN':language==='fr'?'TOUTES LES PORTES NE VEULENT PAS S’OUVRIR':'NO TODAS LAS PUERTAS QUIEREN ABRIRSE');
  set('.menu-copy .kicker',tr('Una experiencia narrativa · Terror psicológico 3D'));
  const ps=document.querySelectorAll('.menu-copy p');if(ps[0])ps[0].textContent=tr('Eres Alex. Son las 8:43 de la noche. Franco y Amnoris vuelven a discutir, y la casa parece guardar cada palabra.');if(ps[1])ps[1].textContent=tr('Explora la casa, completa pequeñas misiones, encuentra recuerdos y descubre una verdad que Alex necesita escuchar.');
@@ -760,7 +775,7 @@ let pos=[9,1.65,8],yaw=-Math.PI/2,pitch=0,yawTarget=-Math.PI/2,pitchTarget=0,key
 let fatherActive=false,fatherPos=[7.5,6.5],fatherNext=[7.5,6.5],fatherPathTimer=0,fatherMessageTimer=0,fatherYaw=0;
 let reducedVisuals=true;
 let flashlightOn=true;
-let stamina=100, sprintTouch=false, crouched=false, audioCtx=null, stepDistance=0, wasMoving=false, patrolTimer=0, patrolTarget=[9,3.7];
+let stamina=100, sprintTouch=false, crouched=false, crouchTime=12, crouchMax=12, audioCtx=null, stepDistance=0, wasMoving=false, patrolTimer=0, patrolTarget=[9,3.7];
 function footstep(running){if(!audioCtx)return;try{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.setValueAtTime(running?78:62,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(38,audioCtx.currentTime+.09);g.gain.setValueAtTime(running?.045:.028,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.11);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.12)}catch(e){}}
 let musicNodes=[],musicMode='';
 function stopMusic(){musicNodes.forEach(n=>{try{n.stop()}catch(e){}try{n.disconnect()}catch(e){}});musicNodes=[];musicMode=''}
@@ -773,7 +788,8 @@ function soundPickup(kind){if(!audioCtx)return;try{const t=audioCtx.currentTime;
 
 function updateStaminaUI(){ $('staminaFill').style.width=stamina.toFixed(0)+'%';$('staminaLabel').textContent=tr(stamina<22?'RESISTENCIA BAJA':'RESISTENCIA');$('staminaFill').style.background=stamina<22?'#b76f68':'linear-gradient(90deg,#b78b67,#e4c39a)'}
 $('sprintBtn').addEventListener('pointerdown',e=>{e.preventDefault();sprintTouch=true});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>$('sprintBtn').addEventListener(ev,()=>sprintTouch=false));
-function setCrouched(value){crouched=value;$('crouchBtn').classList.toggle('active',crouched);$('crouchBtn').textContent=tr(crouched?'LEVANTARSE':'AGACHARSE');if(fatherActive)$('chaseWarning').style.display=crouched?'none':'block';showMessage(tr(crouched?'Estás agachado. Franco no puede oír tus pasos.':'Te has levantado. Muévete con cuidado.'),2100)}
+function updateCrouchUI(){const meter=$('crouchMeter');meter.style.display=(started&&crouched)?'block':'none';$('crouchFill').style.width=(crouchTime/crouchMax*100).toFixed(0)+'%';$('crouchFill').style.background=crouchTime<3?'#bd6860':'linear-gradient(90deg,#829b72,#c4d6a1)';$('crouchBtn').classList.toggle('active',crouched);$('crouchBtn').textContent=tr(crouched?'LEVANTARSE':'AGACHARSE')}
+function setCrouched(value){if(value&&!crouched&&crouchTime<=0){showMessage(language==='en'?'You need a moment before crouching again.':language==='fr'?'Attends un instant avant de te baisser.':'Necesitas esperar un momento antes de agacharte otra vez.');return;}crouched=value;updateCrouchUI();if(fatherActive)$('chaseWarning').style.display=crouched?'none':'block';showMessage(tr(crouched?'Estás agachado. Franco no puede oír tus pasos.':'Te has levantado. Muévete con cuidado.'),2100)}
 $('crouchBtn').addEventListener('click',()=>setCrouched(!crouched));
 function updateLampUI(){$('lampStatus').textContent=tr('LINTERNA [F] · '+(flashlightOn?'ENCENDIDA':'APAGADA'));$('lampStatus').classList.toggle('off',!flashlightOn)}
 updateLampUI();
@@ -791,11 +807,16 @@ const items=[
 ];
 function showMessage(t,ms=3500){$('message').textContent=tr(t);$('message').style.opacity=1;clearTimeout(showMessage.t);showMessage.t=setTimeout(()=>$('message').style.opacity=0,ms)}
 function setObjective(){
- $('progress').textContent=(language==='en'?'TASKS':language==='fr'?'MISSIONS':'MISIONES')+': '+found+' / 9';
- let target=found===0?'Llaves de la casa':found===1?'Nota del baño':found===2?'Teléfono de Alex':found<9?'Recuerdos escondidos':phase===1?'Volver al centro de la casa':'Salir por la puerta principal';
- let hint=found<3?'Busca: '+target+'\nLos demás objetos todavía no.':found<9?'Busca: '+target+'\nExplora las habitaciones.':phase===1?'Regresa al centro de la casa.':'Ve a la puerta principal.';
- if(language==='en')hint=found<3?'Find: '+(found===0?'House keys':found===1?'Bathroom note':'Alex’s phone')+'\nOther objects are not needed yet.':found<9?'Find the hidden memories.\nExplore the rooms.':phase===1?'Return to the center of the house.':'Go to the front door.';
- if(language==='fr')hint=found<3?'Trouve : '+(found===0?'Clés de la maison':found===1?'Note de la salle de bain':'Téléphone d’Alex')+'\nLes autres objets attendront.':found<9?'Trouve les souvenirs cachés.\nExplore les pièces.':phase===1?'Retourne au centre de la maison.':'Va à la porte principale.';
+ const memories=Math.max(0,Math.min(6,found-3));
+ if(found>=3&&found<9)$('progress').textContent=(language==='en'?'MEMORIES':language==='fr'?'SOUVENIRS':'RECUERDOS')+': '+memories+' / 6';
+ else $('progress').textContent=(language==='en'?'TASKS':language==='fr'?'MISSIONS':'MISIONES')+': '+found+' / 9';
+ let hint;
+ if(found===0)hint=language==='en'?'Find: House keys\\nOther objects are not needed yet.':language==='fr'?'Trouve : Clés de la maison\\nLes autres objets attendront.':'Busca: Llaves de la casa\\nLos demás objetos todavía no.';
+ else if(found===1)hint=language==='en'?'Find: Bathroom note\\nOther objects are not needed yet.':language==='fr'?'Trouve : Note de la salle de bain\\nLes autres objets attendront.':'Busca: Nota del baño\\nLos demás objetos todavía no.';
+ else if(found===2)hint=language==='en'?'Find: Alex’s phone':'Busca: Teléfono de Alex';
+ else if(found<9)hint=language==='en'?'Find the six memories\\nMemories: '+memories+' / 6':language==='fr'?'Trouve les six souvenirs\\nSouvenirs : '+memories+' / 6':'Encuentra los seis recuerdos\\nRecuerdos: '+memories+' / 6';
+ else if(phase===1)hint=language==='en'?'Return to the center of the house.':language==='fr'?'Retourne au centre de la maison.':'Regresa al centro de la casa.';
+ else hint=language==='en'?'Go to the front door and leave.':language==='fr'?'Va jusqu’à la porte d’entrée et sors.':'Ve a la puerta principal y sal.';
  $('objective').textContent=hint;
 }
 function say(who,lines,cb){dialogs=lines.map(text=>({who,text:tr(text)}));after=cb||null;nextLine()}
@@ -849,16 +870,10 @@ function scare(){if(performance.now()-scareTime<12000)return;scareTime=performan
 function start(){
  if(!gl)return;applyDeviceMode();
  try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume().then(()=>playMusic('game'))}catch(e){}
- reducedVisuals=$('safeMode').checked;$('menu').style.display='none';$('loading').style.display='flex';
- const tips=[
- 'Consejo: Si necesitas ayuda, no dudes en hablar con alguien de confianza.',
- 'Consejo: Explora cada habitación; algunas misiones están fuera del camino principal.',
- 'Consejo: Puedes hacer clic en un objeto cercano para interactuar.',
- 'Consejo: En iPad y tablet, usa el joystick y desliza para mirar.',
- 'Consejo: No tienes que resolver los problemas de los adultos.'
- ];
- let n=0;$('loading-tip').textContent=tips[0];$('loading-fill').style.width='8%';
- const timer=setInterval(()=>{n++;$('loading-fill').style.width=Math.min(100,n*20)+'%';$('loading-tip').textContent=tips[n%tips.length];if(n>=5){clearInterval(timer);$('loading').style.display='none';beginGame()}},260);
+ reducedVisuals=$('safeMode').checked;$('menu').style.display='none';
+ let hidden=false;try{hidden=localStorage.getItem('laCasaHideAlerts')==='1'}catch(e){}
+ if(hidden){beginGame();return;}
+ $('loading').style.display='flex';
 }
 function beginGame(){
  started=true;last=performance.now();if(audioCtx){audioCtx.resume().then(()=>playMusic('game'))}
@@ -875,12 +890,17 @@ function beginGame(){
  });requestAnimationFrame(loop)
 }
 document.addEventListener('pointerdown',()=>{if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(audioCtx){audioCtx.resume().then(()=>{if(!started)playMusic('menu')})}},{once:true});
-$('start').onclick=start;$('controls').onclick=()=>{$('menu').style.display='none';$('help').style.display='flex'};$('back').onclick=()=>{$('help').style.display='none';$('menu').style.display='flex'};
+$('start').onclick=start;
+$('continueAlerts').onclick=()=>{if($('dontShowAlerts').checked){try{localStorage.setItem('laCasaHideAlerts','1')}catch(e){}}$('loading').style.display='none';beginGame()};
+$('openOptions').onclick=()=>{$('menu').style.display='none';$('options').style.display='flex'};
+$('backOptions').onclick=()=>{$('options').style.display='none';$('menu').style.display='flex'};
+$('exitGame').onclick=()=>{showMessage(language==='en'?'You can close this browser tab.':language==='fr'?'Tu peux fermer cet onglet du navigateur.':'Puedes cerrar esta pestaña del navegador.',4000);try{window.close()}catch(e){}};
+$('back').onclick=()=>{$('help').style.display='none';$('menu').style.display='flex'};
 $('language').addEventListener('change',applyLanguage);
 $('deviceMode').addEventListener('change',applyDeviceMode);
 try{$('deviceMode').value=localStorage.getItem('laCasaDeviceMode')||'auto'}catch(e){}
 $('deviceMode').addEventListener('change',()=>{try{localStorage.setItem('laCasaDeviceMode',$('deviceMode').value)}catch(e){}});
-applyDeviceMode();
+applyDeviceMode();updateCrouchUI();
 $('restart').onclick=()=>location.reload();$('caught-retry').onclick=()=>location.reload();
 applyLanguage();
 addEventListener('keydown',e=>{
@@ -1006,7 +1026,7 @@ function render(t){let dpr=Math.min(devicePixelRatio||1,1.7),w=Math.floor(innerW
    const m=new Float32Array(ident),c=Math.cos(fatherYaw),sn=Math.sin(fatherYaw);m[0]=c;m[2]=-sn;m[8]=sn;m[10]=c;m[12]=fatherPos[0];m[13]=Math.abs(Math.sin(t*8.5))*.035;m[14]=fatherPos[1];gl.uniformMatrix4fv(loc.model,false,m);gl.drawArrays(gl.TRIANGLES,0,fatherCount);
  }
  gl.uniformMatrix4fv(loc.model,false,ident);bindWorldBuffers()}
-function loop(now){if(!started)return;let dt=Math.min((now-last)/1000,.05);last=now;elapsed+=dt;let yawDelta=Math.atan2(Math.sin(yawTarget-yaw),Math.cos(yawTarget-yaw));yaw+=yawDelta*Math.min(1,dt*13);pitch+=(pitchTarget-pitch)*Math.min(1,dt*13);let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-joy.y,s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x;let mag=Math.hypot(f,s);if(mag>1){f/=mag;s/=mag}let moving=mag>.08;let wantsRun=!crouched&&(keys.shift||sprintTouch)&&moving&&stamina>1;let speed=crouched?1.05:(wantsRun?4.15:2.5);if(wantsRun)stamina=Math.max(0,stamina-dt*23);else stamina=Math.min(100,stamina+dt*(moving?8:15));updateStaminaUI();let nx=pos[0]+(Math.cos(yaw)*f+Math.cos(yaw+Math.PI/2)*s)*dt*speed,nz=pos[2]+(Math.sin(yaw)*f+Math.sin(yaw+Math.PI/2)*s)*dt*speed;if(!blocked(nx,pos[2]))pos[0]=nx;if(!blocked(pos[0],nz))pos[2]=nz;let moved=Math.hypot(nx-pos[0],nz-pos[2]);if(moving&&!crouched){stepDistance+=dt*(wantsRun?8.2:5.2);if(stepDistance>(wantsRun?.29:.48)){footstep(wantsRun);stepDistance=0}}else stepDistance=0;
+function loop(now){if(!started)return;let dt=Math.min((now-last)/1000,.05);last=now;elapsed+=dt;if(crouched){crouchTime=Math.max(0,crouchTime-dt);if(crouchTime<=0){setCrouched(false);showMessage(language==='en'?'You ran out of crouch time. Franco can hear you!':language==='fr'?'Tu n’as plus de temps accroupi. Franco peut t’entendre !':'¡Se acabó el tiempo agachado! ¡Franco puede detectarte!',3200);}}else{crouchTime=Math.min(crouchMax,crouchTime+dt*1.35);}updateCrouchUI();let yawDelta=Math.atan2(Math.sin(yawTarget-yaw),Math.cos(yawTarget-yaw));yaw+=yawDelta*Math.min(1,dt*13);pitch+=(pitchTarget-pitch)*Math.min(1,dt*13);let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-joy.y,s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x;let mag=Math.hypot(f,s);if(mag>1){f/=mag;s/=mag}let moving=mag>.08;let wantsRun=!crouched&&(keys.shift||sprintTouch)&&moving&&stamina>1;let speed=crouched?1.05:(wantsRun?4.15:2.5);if(wantsRun)stamina=Math.max(0,stamina-dt*23);else stamina=Math.min(100,stamina+dt*(moving?8:15));updateStaminaUI();let nx=pos[0]+(Math.cos(yaw)*f+Math.cos(yaw+Math.PI/2)*s)*dt*speed,nz=pos[2]+(Math.sin(yaw)*f+Math.sin(yaw+Math.PI/2)*s)*dt*speed;if(!blocked(nx,pos[2]))pos[0]=nx;if(!blocked(pos[0],nz))pos[2]=nz;let moved=Math.hypot(nx-pos[0],nz-pos[2]);if(moving&&!crouched){stepDistance+=dt*(wantsRun?8.2:5.2);if(stepDistance>(wantsRun?.29:.48)){footstep(wantsRun);stepDistance=0}}else stepDistance=0;
  let near=null,nearDist=1.8;for(const it of items){if(it.got)continue;const d=Math.hypot(it.p[0]-pos[0],it.p[2]-pos[2]);if(d<nearDist){near=it;nearDist=d}}
  let doorNear=phase===2&&Math.hypot(pos[0]-9,pos[2]-17.0)<2.7;
  $('prompt').style.opacity=(near||doorNear)?'1':'0';
