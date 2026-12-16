@@ -717,11 +717,12 @@ sphere(6.83,1.12,4.8,.13,.035,.12,[.72,.48,.27]);sphere(6.83,1.16,4.8,.095,.018,
 // Modelo 3D móvil de Franco: silueta humana reconocible con ropa oscura y rostro.
 const fatherStart=vertices.length/3;
 cube(0,.18,0,.25,.36,.28,[.12,.105,.10]); // zapatos
-cube(0,.98,0,.76,1.02,.43,[.29,.235,.21]); // torso/chaqueta
-cube(0,.43,0,.70,.20,.42,[.16,.13,.12]);
+cube(0,.98,0,.76,1.02,.43,[.43,.32,.27]); // torso/chaqueta
+cube(0,.43,0,.70,.20,.42,[.23,.18,.16]);
+cube(0,.98,-.222,.19,.62,.025,[.66,.57,.47]); // detalle frontal de la camisa
 sphere(0,1.78,0,.29,.34,.27,[.78,.60,.48]); // cabeza
 sphere(0,1.99,-.015,.30,.16,.28,[.12,.105,.095]); // cabello
-cube(-.45,1.02,0,.22,.86,.25,[.17,.145,.135]);cube(.45,1.02,0,.22,.86,.25,[.17,.145,.135]); // brazos
+cube(-.45,1.02,0,.22,.86,.25,[.31,.24,.21]);cube(.45,1.02,0,.22,.86,.25,[.31,.24,.21]); // brazos
 cube(-.45,.53,0,.19,.18,.22,[.63,.48,.38]);cube(.45,.53,0,.19,.18,.22,[.63,.48,.38]);
 const fatherCount=vertices.length/3-fatherStart;
 const fatherGeometry={v:vertices.slice(fatherStart*3),n:normals.slice(fatherStart*3),c:colors.slice(fatherStart*3),g:glows.slice(fatherStart)};
@@ -739,7 +740,7 @@ function perspective(fov,aspect,near,far){let f=1/Math.tan(fov/2),nf=1/(near-far
 function view(pos,yaw,pitch){let fx=Math.cos(yaw)*Math.cos(pitch),fy=Math.sin(pitch),fz=Math.sin(yaw)*Math.cos(pitch);let zx=-fx,zy=-fy,zz=-fz;let xx=zz,xy=0,xz=-zx;let ll=Math.hypot(xx,xz)||1;xx/=ll;xz/=ll;let yx=zy*xz-zz*xy,yy=zz*xx-zx*xz,yz=zx*xy-zy*xx;let m=new Float32Array(16);m[0]=xx;m[1]=yx;m[2]=zx;m[3]=0;m[4]=xy;m[5]=yy;m[6]=zy;m[7]=0;m[8]=xz;m[9]=yz;m[10]=zz;m[11]=0;m[12]=-(xx*pos[0]+xy*pos[1]+xz*pos[2]);m[13]=-(yx*pos[0]+yy*pos[1]+yz*pos[2]);m[14]=-(zx*pos[0]+zy*pos[1]+zz*pos[2]);m[15]=1;return m}
 function mul(a,b){let o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o}
 let pos=[9,1.65,8],yaw=-Math.PI/2,pitch=0,yawTarget=-Math.PI/2,pitchTarget=0,keys={},locked=false,started=false,last=0,elapsed=0,found=0,phase=0,scareTime=0,joy={x:0,y:0},drag=null,dialogs=[],after=null;
-let fatherActive=false,fatherPos=[9,3.7],fatherNext=[9,3.7],fatherPathTimer=0,fatherMessageTimer=0;
+let fatherActive=false,fatherPos=[7.5,6.5],fatherNext=[7.5,6.5],fatherPathTimer=0,fatherMessageTimer=0;
 let reducedVisuals=true;
 let flashlightOn=true;
 let stamina=100, sprintTouch=false, crouched=false, audioCtx=null, stepDistance=0, wasMoving=false, patrolTimer=0, patrolTarget=[9,3.7];
@@ -790,7 +791,7 @@ function interact(){
      say('ALEX',[near.text,...(near.extra||[])],()=>{
        setObjective();
        say('FRANCO',['¡Alex! ¡Sé que estás por aquí!'],()=>{
-         fatherActive=true;fatherPos=[9,3.7];fatherNext=[9,3.7];fatherPathTimer=0;$('chaseWarning').style.display='block';
+         fatherActive=true;fatherPos=[7.5,6.5];fatherNext=[7.5,6.5];fatherPathTimer=0;$('chaseWarning').style.display='block';
          showMessage(tr('Franco empieza a recorrer la casa. Camina despacio; mantén la calma y sigue buscando.'),5200);
        });
      });
