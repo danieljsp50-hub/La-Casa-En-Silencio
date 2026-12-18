@@ -284,6 +284,15 @@ button:active{transform:scale(.98);filter:brightness(1.15)}
 #menu .panel>div[style*="grid-template-columns"] button{width:100%;margin:7px 0}
 #menu .menu-title{font-size:clamp(52px,9vw,82px)}
 @media(max-width:700px){#crouchMeter{left:18px;bottom:148px;width:142px;font-size:8px}#stamina{bottom:178px}#loading .load-panel{padding:24px 18px}}
+
+#modeSelect{display:none;z-index:10}
+#modeSelect .panel{max-width:760px;text-align:center}
+.mode-options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.mode-card{margin:0;padding:22px 18px;min-height:155px;text-align:left;background:linear-gradient(145deg,#282126,#111218);border:1px solid #a77b6d}
+.mode-card strong{display:block;font:bold 16px Arial;letter-spacing:2px;color:#f1c4a8;margin-bottom:10px}
+.mode-card span{display:block;font:13px/1.55 Arial;color:#d4c8c0}
+.mode-card:hover{background:linear-gradient(145deg,#49302f,#17151a);border-color:#e0ad91}
+@media(max-width:600px){.mode-options{grid-template-columns:1fr}.mode-card{min-height:unset;padding:17px}}
 </style></head><body>
 <canvas id="world"></canvas><div id="loading"><div class="load-panel"><div class="kicker">LA CASA EN SILENCIO</div><h2 id="loading-title">ANTES DE JUGAR</h2><p id="loading-tip">Esta historia incluye discusiones familiares, tensión emocional, ambientes oscuros y sustos breves. No contiene violencia gráfica. Si algo te incomoda, puedes pausar o salir del juego. Juega con volumen moderado.</p><div class="access-row"><label for="dontShowAlerts">No volver a mostrar</label><label class="switch"><input id="dontShowAlerts" type="checkbox"><span></span></label></div><button id="continueAlerts">CONTINUAR</button></div></div>
 <div id="hud"><div id="top"><span>LA CASA EN SILENCIO</span><span id="clock">NOCHE 1 · 8:43 PM</span></div><div id="objective"></div><div id="progress">MISIONES: 0 / 9</div><div id="stamina"><span id="staminaLabel">RESISTENCIA</span><div id="staminaTrack"><div id="staminaFill"></div></div></div><div id="crouchMeter"><span id="crouchLabel">TIEMPO AGACHADO</span><div id="crouchTrack"><div id="crouchFill"></div></div></div><div id="dot"></div><div id="prompt"></div><div id="message"></div><div id="lampStatus" class="off">LINTERNA [F] · APAGADA</div><div id="vignette"></div></div>
@@ -297,6 +306,15 @@ button:active{transform:scale(.98);filter:brightness(1.15)}
 <button id="start">JUGAR</button><button id="openOptions" class="secondary">OPCIONES</button><button id="exitGame" class="secondary">SALIR</button><a class="menu-discord" href="https://discord.gg/MBH9hjv8T" target="_blank" rel="noopener" style="margin:8px 0">DISCORD</a>
 </div>
 <div class="build-line"><span>BUILD DE PRUEBA · DÍA 3</span><span>GRACIAS POR JUGAR</span></div>
+</div></div>
+<div class="overlay" id="modeSelect"><div class="panel">
+<div class="kicker" id="mode-kicker">ELIGE TU EXPERIENCIA</div>
+<h1 class="menu-title" id="mode-heading" style="font-size:clamp(38px,6vw,58px)">MODOS DE JUEGO</h1>
+<p id="mode-intro" style="font:14px/1.5 Arial;color:#cfc2bb">Cada modo ofrece una forma diferente de vivir La Casa en Silencio.</p>
+<div class="mode-options">
+<button class="mode-card" id="storyMode"><strong id="story-title">MODO HISTORIA</strong><span id="story-desc">Completa las misiones de Alex, encuentra los recuerdos y descubre lo que ocurre en la casa.</span></button>
+<button class="mode-card" id="survivalMode"><strong id="survival-title">MODO SUPERVIVENCIA</strong><span id="survival-desc">Franco te buscará desde el principio. Sobrevive durante 3 minutos sin que te encuentre.</span></button>
+</div><button id="backModes" class="secondary">VOLVER</button>
 </div></div>
 <div class="overlay" id="options" style="display:none;z-index:8"><div class="panel" style="max-width:620px">
 <div class="kicker">CONFIGURACIÓN</div><h1 style="font-size:48px">OPCIONES</h1>
@@ -525,7 +543,10 @@ function applyLanguage(){
  const set=(sel,txt)=>{const el=document.querySelector(sel);if(el)el.textContent=txt};
  const loadingTitle=$('#loading-title');if(loadingTitle)loadingTitle.textContent=language==='en'?'LOADING...':language==='fr'?'CHARGEMENT...':'CARGANDO...';
  const chase=$('#chaseWarning');if(chase)chase.textContent=tr('¡CUIDADO: FRANCO TE PERSIGUE!');const ck=$('#caught-kicker');if(ck)ck.textContent=tr('TE ENCONTRÓ');const cc=$('#caught-copy');if(cc)cc.textContent=tr('Franco te encontró. Respira y vuelve a intentarlo.');const cr=$('#caught-retry');if(cr)cr.textContent=tr('VOLVER A INTENTAR');
-  set('#start',language==='en'?'PLAY':language==='fr'?'JOUER':'JUGAR');set('#openOptions',language==='en'?'OPTIONS':language==='fr'?'OPTIONS':'OPCIONES');set('#exitGame',language==='en'?'EXIT':language==='fr'?'QUITTER':'SALIR');set('#continueAlerts',language==='en'?'CONTINUE':language==='fr'?'CONTINUER':'CONTINUAR');set('#backOptions',language==='en'?'BACK':language==='fr'?'RETOUR':'VOLVER');set('#back',tr('Volver'));set('#next',tr('Continuar'));
+  set('#start',language==='en'?'PLAY':language==='fr'?'JOUER':'JUGAR');
+  const modeText={kicker:language==='en'?'CHOOSE YOUR EXPERIENCE':language==='fr'?'CHOISIS TON EXPÉRIENCE':'ELIGE TU EXPERIENCIA',heading:language==='en'?'GAME MODES':language==='fr'?'MODES DE JEU':'MODOS DE JUEGO',intro:language==='en'?'Each mode offers a different way to experience The House in Silence.':language==='fr'?'Chaque mode propose une façon différente de vivre La Maison en Silence.':'Cada modo ofrece una forma diferente de vivir La Casa en Silencio.',story:language==='en'?'STORY MODE':language==='fr'?'MODE HISTOIRE':'MODO HISTORIA',storyDesc:language==='en'?'Complete Alex’s missions, find the memories, and discover what is happening in the house.':language==='fr'?'Accomplis les missions d’Alex, trouve les souvenirs et découvre ce qui se passe dans la maison.':'Completa las misiones de Alex, encuentra los recuerdos y descubre lo que ocurre en la casa.',survival:language==='en'?'SURVIVAL MODE':language==='fr'?'MODE SURVIE':'MODO SUPERVIVENCIA',survivalDesc:language==='en'?'Franco will search for you from the beginning. Survive for 3 minutes without being caught.':language==='fr'?'Franco te cherchera dès le début. Survis pendant 3 minutes sans te faire attraper.':'Franco te buscará desde el principio. Sobrevive durante 3 minutos sin que te encuentre.',back:language==='en'?'BACK':language==='fr'?'RETOUR':'VOLVER'};
+  const modeSet=(id,value)=>{const el=$(id);if(el)el.textContent=value};
+  modeSet('mode-kicker',modeText.kicker);modeSet('mode-heading',modeText.heading);modeSet('mode-intro',modeText.intro);modeSet('story-title',modeText.story);modeSet('story-desc',modeText.storyDesc);modeSet('survival-title',modeText.survival);modeSet('survival-desc',modeText.survivalDesc);modeSet('backModes',modeText.back);set('#openOptions',language==='en'?'OPTIONS':language==='fr'?'OPTIONS':'OPCIONES');set('#exitGame',language==='en'?'EXIT':language==='fr'?'QUITTER':'SALIR');set('#continueAlerts',language==='en'?'CONTINUE':language==='fr'?'CONTINUER':'CONTINUAR');set('#backOptions',language==='en'?'BACK':language==='fr'?'RETOUR':'VOLVER');set('#back',tr('Volver'));set('#next',tr('Continuar'));
  set('.menu-tagline',language==='en'?'NOT EVERY DOOR WANTS TO OPEN':language==='fr'?'TOUTES LES PORTES NE VEULENT PAS S’OUVRIR':'NO TODAS LAS PUERTAS QUIEREN ABRIRSE');
  set('.menu-copy .kicker',tr('Una experiencia narrativa · Terror psicológico 3D'));
  const ps=document.querySelectorAll('.menu-copy p');if(ps[0])ps[0].textContent=tr('Eres Alex. Son las 8:43 de la noche. Franco y Amnoris vuelven a discutir, y la casa parece guardar cada palabra.');if(ps[1])ps[1].textContent=tr('Explora la casa, completa pequeñas misiones, encuentra recuerdos y descubre una verdad que Alex necesita escuchar.');
@@ -772,6 +793,7 @@ function perspective(fov,aspect,near,far){let f=1/Math.tan(fov/2),nf=1/(near-far
 function view(pos,yaw,pitch){let fx=Math.cos(yaw)*Math.cos(pitch),fy=Math.sin(pitch),fz=Math.sin(yaw)*Math.cos(pitch);let zx=-fx,zy=-fy,zz=-fz;let xx=zz,xy=0,xz=-zx;let ll=Math.hypot(xx,xz)||1;xx/=ll;xz/=ll;let yx=zy*xz-zz*xy,yy=zz*xx-zx*xz,yz=zx*xy-zy*xx;let m=new Float32Array(16);m[0]=xx;m[1]=yx;m[2]=zx;m[3]=0;m[4]=xy;m[5]=yy;m[6]=zy;m[7]=0;m[8]=xz;m[9]=yz;m[10]=zz;m[11]=0;m[12]=-(xx*pos[0]+xy*pos[1]+xz*pos[2]);m[13]=-(yx*pos[0]+yy*pos[1]+yz*pos[2]);m[14]=-(zx*pos[0]+zy*pos[1]+zz*pos[2]);m[15]=1;return m}
 function mul(a,b){let o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o}
 let pos=[9,1.65,8],yaw=-Math.PI/2,pitch=0,yawTarget=-Math.PI/2,pitchTarget=0,keys={},locked=false,started=false,last=0,elapsed=0,found=0,phase=0,scareTime=0,joy={x:0,y:0},drag=null,dialogs=[],after=null;
+ let gameMode='story',survivalDuration=180,survivalRemaining=180,survivalEnded=false;
 let fatherActive=false,fatherPos=[7.5,6.5],fatherNext=[7.5,6.5],fatherPathTimer=0,fatherMessageTimer=0,fatherYaw=0;
 let reducedVisuals=true;
 let flashlightOn=true;
@@ -824,6 +846,7 @@ function nextLine(){if(!dialogs.length){$('dialog').style.display='none';let cb=
 $('next').onclick=nextLine;
 function interact(){
  if(!started||$('dialog').style.display==='flex')return;
+ if(gameMode==='survival'){showMessage(language==='en'?'Focus on staying away from Franco!':language==='fr'?'Concentre-toi sur Franco !':'¡Concéntrate en mantenerte lejos de Franco!',1800);return;}
  // La puerta está en el extremo norte de la casa. Solo se habilita tras volver al centro.
  if(phase===2){
    const doorDist=Math.hypot(pos[0]-9,pos[2]-17.0);
@@ -878,6 +901,16 @@ function start(){
 function beginGame(){
  started=true;last=performance.now();if(audioCtx){audioCtx.resume().then(()=>playMusic('game'))}
  if(!isTouchMode()&&canvas.requestPointerLock){try{const lockResult=canvas.requestPointerLock();if(lockResult&&typeof lockResult.catch==='function')lockResult.catch(()=>{locked=false;showMessage('No se pudo bloquear el ratón. Mantén clic izquierdo y arrastra para mirar.',3500)})}catch(err){locked=false}}
+ if(gameMode==='survival'){
+   found=0;phase=0;survivalRemaining=survivalDuration;survivalEnded=false;elapsed=0;
+   fatherActive=true;fatherPos=[2.0,2.0];fatherNext=[2.0,2.0];fatherPathTimer=0;fatherMessageTimer=0;
+   crouched=false;crouchTime=crouchMax;stamina=100;
+   $('progress').textContent=language==='en'?'TIME LEFT: 03:00':language==='fr'?'TEMPS RESTANT : 03:00':'TIEMPO RESTANTE: 03:00';
+   $('objective').textContent=language==='en'?'SURVIVE FOR 3 MINUTES. Avoid Franco and keep moving.':language==='fr'?'SURVIS PENDANT 3 MINUTES. Évite Franco et continue de bouger.':'SOBREVIVE 3 MINUTOS. Evita a Franco y sigue moviéndote.';
+   $('chaseWarning').style.display='block';
+   showMessage(language==='en'?'Franco is already looking for you. Survive for 3 minutes!':language==='fr'?'Franco te cherche déjà. Survis pendant 3 minutes !':'¡Franco ya te está buscando! ¡Sobrevive durante 3 minutos!',4500);
+   requestAnimationFrame(loop);return;
+ }
  setObjective();showMessage('Franco y Amnoris están discutiendo en otra habitación. Alex quiere que esta noche termine.',5000);
  say('ALEX',['Son las 8:43. Otra vez están discutiendo. ¿Qué hice ahora?','Voy a buscar mis cosas… quizá encuentre algo que me ayude a entender lo que siento.'],()=>{
    say('FRANCO',['¡Alex! ¡La luz del pasillo sigue encendida!'],()=>{
@@ -890,7 +923,10 @@ function beginGame(){
  });requestAnimationFrame(loop)
 }
 document.addEventListener('pointerdown',()=>{if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(audioCtx){audioCtx.resume().then(()=>{if(!started)playMusic('menu')})}},{once:true});
-$('start').onclick=start;
+$('start').onclick=()=>{$('menu').style.display='none';$('modeSelect').style.display='flex'};
+ $('backModes').onclick=()=>{$('modeSelect').style.display='none';$('menu').style.display='flex'};
+ $('storyMode').onclick=()=>{gameMode='story';$('modeSelect').style.display='none';start()};
+ $('survivalMode').onclick=()=>{gameMode='survival';$('modeSelect').style.display='none';start()};
 $('continueAlerts').onclick=()=>{if($('dontShowAlerts').checked){try{localStorage.setItem('laCasaHideAlerts','1')}catch(e){}}$('loading').style.display='none';beginGame()};
 $('openOptions').onclick=()=>{$('menu').style.display='none';$('options').style.display='flex'};
 $('backOptions').onclick=()=>{$('options').style.display='none';$('menu').style.display='flex'};
@@ -1026,14 +1062,29 @@ function render(t){let dpr=Math.min(devicePixelRatio||1,1.7),w=Math.floor(innerW
    const m=new Float32Array(ident),c=Math.cos(fatherYaw),sn=Math.sin(fatherYaw);m[0]=c;m[2]=-sn;m[8]=sn;m[10]=c;m[12]=fatherPos[0];m[13]=Math.abs(Math.sin(t*8.5))*.035;m[14]=fatherPos[1];gl.uniformMatrix4fv(loc.model,false,m);gl.drawArrays(gl.TRIANGLES,0,fatherCount);
  }
  gl.uniformMatrix4fv(loc.model,false,ident);bindWorldBuffers()}
-function loop(now){if(!started)return;let dt=Math.min((now-last)/1000,.05);last=now;elapsed+=dt;if(crouched){crouchTime=Math.max(0,crouchTime-dt);if(crouchTime<=0){setCrouched(false);showMessage(language==='en'?'You ran out of crouch time. Franco can hear you!':language==='fr'?'Tu n’as plus de temps accroupi. Franco peut t’entendre !':'¡Se acabó el tiempo agachado! ¡Franco puede detectarte!',3200);}}else{crouchTime=Math.min(crouchMax,crouchTime+dt*1.35);}updateCrouchUI();let yawDelta=Math.atan2(Math.sin(yawTarget-yaw),Math.cos(yawTarget-yaw));yaw+=yawDelta*Math.min(1,dt*13);pitch+=(pitchTarget-pitch)*Math.min(1,dt*13);let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-joy.y,s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x;let mag=Math.hypot(f,s);if(mag>1){f/=mag;s/=mag}let moving=mag>.08;let wantsRun=!crouched&&(keys.shift||sprintTouch)&&moving&&stamina>1;let speed=crouched?1.05:(wantsRun?4.15:2.5);if(wantsRun)stamina=Math.max(0,stamina-dt*23);else stamina=Math.min(100,stamina+dt*(moving?8:15));updateStaminaUI();let nx=pos[0]+(Math.cos(yaw)*f+Math.cos(yaw+Math.PI/2)*s)*dt*speed,nz=pos[2]+(Math.sin(yaw)*f+Math.sin(yaw+Math.PI/2)*s)*dt*speed;if(!blocked(nx,pos[2]))pos[0]=nx;if(!blocked(pos[0],nz))pos[2]=nz;let moved=Math.hypot(nx-pos[0],nz-pos[2]);if(moving&&!crouched){stepDistance+=dt*(wantsRun?8.2:5.2);if(stepDistance>(wantsRun?.29:.48)){footstep(wantsRun);stepDistance=0}}else stepDistance=0;
+function loop(now){if(!started)return;let dt=Math.min((now-last)/1000,.05);last=now;elapsed+=dt;
+  if(gameMode==='survival'&&!survivalEnded){
+    survivalRemaining=Math.max(0,survivalRemaining-dt);
+    const secs=Math.ceil(survivalRemaining),mm=String(Math.floor(secs/60)).padStart(2,'0'),ss=String(secs%60).padStart(2,'0');
+    $('progress').textContent=(language==='en'?'TIME LEFT: ':language==='fr'?'TEMPS RESTANT : ':'TIEMPO RESTANTE: ')+mm+':'+ss;
+    if(survivalRemaining<=0){
+      survivalEnded=true;started=false;fatherActive=false;$('chaseWarning').style.display='none';
+      if(document.exitPointerLock)document.exitPointerLock();
+      $('ending-kicker').textContent=language==='en'?'SURVIVAL COMPLETE':language==='fr'?'SURVIE RÉUSSIE':'SUPERVIVENCIA COMPLETADA';
+      $('ending-title').textContent=language==='en'?'YOU SURVIVED':language==='fr'?'TU AS SURVÉCU':'¡LO LOGRASTE!';
+      $('ending-copy').textContent=language==='en'?'You stayed out of Franco’s reach for 3 minutes. You survived this time.':language==='fr'?'Tu as échappé à Franco pendant 3 minutes. Tu as survécu cette fois.':'Evitaste a Franco durante 3 minutos. ¡Sobreviviste esta vez!';
+      $('ending-thanks').textContent=language==='en'?'Try again or return to the main menu.':language==='fr'?'Réessaie ou retourne au menu principal.':'Puedes intentarlo otra vez o volver al menú principal.';
+      $('ending').style.display='flex';return;
+    }
+  }
+  if(crouched){crouchTime=Math.max(0,crouchTime-dt);if(crouchTime<=0){setCrouched(false);showMessage(language==='en'?'You ran out of crouch time. Franco can hear you!':language==='fr'?'Tu n’as plus de temps accroupi. Franco peut t’entendre !':'¡Se acabó el tiempo agachado! ¡Franco puede detectarte!',3200);}}else{crouchTime=Math.min(crouchMax,crouchTime+dt*1.35);}updateCrouchUI();let yawDelta=Math.atan2(Math.sin(yawTarget-yaw),Math.cos(yawTarget-yaw));yaw+=yawDelta*Math.min(1,dt*13);pitch+=(pitchTarget-pitch)*Math.min(1,dt*13);let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-joy.y,s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x;let mag=Math.hypot(f,s);if(mag>1){f/=mag;s/=mag}let moving=mag>.08;let wantsRun=!crouched&&(keys.shift||sprintTouch)&&moving&&stamina>1;let speed=crouched?1.05:(wantsRun?4.15:2.5);if(wantsRun)stamina=Math.max(0,stamina-dt*23);else stamina=Math.min(100,stamina+dt*(moving?8:15));updateStaminaUI();let nx=pos[0]+(Math.cos(yaw)*f+Math.cos(yaw+Math.PI/2)*s)*dt*speed,nz=pos[2]+(Math.sin(yaw)*f+Math.sin(yaw+Math.PI/2)*s)*dt*speed;if(!blocked(nx,pos[2]))pos[0]=nx;if(!blocked(pos[0],nz))pos[2]=nz;let moved=Math.hypot(nx-pos[0],nz-pos[2]);if(moving&&!crouched){stepDistance+=dt*(wantsRun?8.2:5.2);if(stepDistance>(wantsRun?.29:.48)){footstep(wantsRun);stepDistance=0}}else stepDistance=0;
  let near=null,nearDist=1.8;for(const it of items){if(it.got)continue;const d=Math.hypot(it.p[0]-pos[0],it.p[2]-pos[2]);if(d<nearDist){near=it;nearDist=d}}
  let doorNear=phase===2&&Math.hypot(pos[0]-9,pos[2]-17.0)<2.7;
  $('prompt').style.opacity=(near||doorNear)?'1':'0';
  $('prompt').textContent=near?'[ E / CLIC ] '+tr(near.name)+' · '+tr('interactúa'):doorNear?'[ E / CLICK ] '+(language==='en'?'OPEN THE FRONT DOOR':language==='fr'?'OUVRIR LA PORTE D’ENTRÉE':'ABRIR LA PUERTA PRINCIPAL'):'';
 
  $('clock').textContent=(language==='en'?'NIGHT 1':language==='fr'?'NUIT 1':'NOCHE 1')+' · '+(elapsed<80?'8:43 PM':elapsed<180?'8:44 PM':elapsed<300?'8:45 PM':'8:46 PM');
- if(elapsed>60&&elapsed<61)showMessage('Desde el comedor: «¡No me estás escuchando!»',3500);if(elapsed>140&&elapsed<141)scare();if(elapsed>250&&elapsed<251)showMessage('Un susurro parece pronunciar tu nombre…',3000);
+ if(gameMode==='story'){if(elapsed>60&&elapsed<61)showMessage('Desde el comedor: «¡No me estás escuchando!»',3500);if(elapsed>140&&elapsed<141)scare();if(elapsed>250&&elapsed<251)showMessage('Un susurro parece pronunciar tu nombre…',3000);}
  
  updateFather(dt);render(elapsed);requestAnimationFrame(loop)}
 function resize(){if(gl)gl.viewport(0,0,canvas.width,canvas.height)}addEventListener('resize',resize);
